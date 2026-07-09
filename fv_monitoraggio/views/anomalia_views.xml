@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_fv_anomalia_list" model="ir.ui.view">
+        <field name="name">fv.anomalia.list</field>
+        <field name="model">fv.anomalia</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="priorita == 'urgente'"
+                  decoration-warning="priorita == 'alta'"
+                  decoration-muted="stato == 'risolta'">
+                <field name="sessione_id"/>
+                <field name="titolo"/>
+                <field name="tipo"/>
+                <field name="priorita" widget="priority"/>
+                <field name="stato"/>
+                <field name="intervento_richiesto"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fv_anomalia_search" model="ir.ui.view">
+        <field name="name">fv.anomalia.search</field>
+        <field name="model">fv.anomalia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="titolo"/>
+                <field name="tipo"/>
+                <separator/>
+                <filter string="Aperte" name="aperte"
+                        domain="[('stato','in',['aperta','in_corso'])]"/>
+                <filter string="Richiedono Intervento" name="campo"
+                        domain="[('intervento_richiesto','=',True),('stato','!=','risolta')]"/>
+                <filter string="Urgenti" name="urgenti"
+                        domain="[('priorita','=','urgente')]"/>
+                <group expand="0" string="Raggruppa per">
+                    <filter string="Tipo" name="g_tipo" context="{'group_by': 'tipo'}"/>
+                    <filter string="Stato" name="g_stato" context="{'group_by': 'stato'}"/>
+                    <filter string="Priorità" name="g_prio" context="{'group_by': 'priorita'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_fv_anomalie_aperte" model="ir.actions.act_window">
+        <field name="name">Anomalie Aperte</field>
+        <field name="res_model">fv.anomalia</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('stato','in',['aperta','in_corso','monitorata'])]</field>
+        <field name="search_view_id" ref="view_fv_anomalia_search"/>
+        <field name="context">{'search_default_aperte': 1}</field>
+    </record>
+
+</odoo>

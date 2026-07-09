@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fv_sessione_user,fv.sessione.scada user,model_fv_sessione_scada,base.group_user,1,1,1,0
+access_fv_sessione_manager,fv.sessione.scada manager,model_fv_sessione_scada,base.group_system,1,1,1,1
+access_fv_riga_inverter_user,fv.riga.inverter user,model_fv_riga_inverter,base.group_user,1,1,1,0
+access_fv_riga_inverter_manager,fv.riga.inverter manager,model_fv_riga_inverter,base.group_system,1,1,1,1
+access_fv_riga_allarme_user,fv.riga.allarme user,model_fv_riga_allarme,base.group_user,1,1,1,0
+access_fv_riga_allarme_manager,fv.riga.allarme manager,model_fv_riga_allarme,base.group_system,1,1,1,1
+access_fv_anomalia_user,fv.anomalia user,model_fv_anomalia,base.group_user,1,1,1,0
+access_fv_anomalia_manager,fv.anomalia manager,model_fv_anomalia,base.group_system,1,1,1,1

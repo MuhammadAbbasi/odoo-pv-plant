@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="report_mensile_action" model="ir.actions.report">
+        <field name="name">Report Settimanale / Mensile Monitoraggio</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fv_monitoraggio.report_mensile_template</field>
+        <field name="report_file">fv_monitoraggio.report_mensile_template</field>
+        <field name="binding_model_id" ref="fv_monitoraggio.model_fv_sessione_scada"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <template id="report_mensile_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+
+                    <!-- INTESTAZIONE -->
+                    <div style="border-bottom:3px solid #1a7abf; padding-bottom:12px; margin-bottom:20px;">
+                        <h2 style="color:#1a7abf; margin:0;">REPORT MONITORAGGIO IMPIANTI</h2>
+                        <div style="color:#555; margin-top:4px; font-size:13px;">
+                            <t t-esc="len(docs)"/> sessioni —
+                            <t t-if="docs">
+                                da <t t-esc="docs[-1].data_accesso.strftime('%d/%m/%Y')"/>
+                                al <t t-esc="docs[0].data_accesso.strftime('%d/%m/%Y')"/>
+                            </t>
+                            — generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                        </div>
+                    </div>
+
+                    <!-- RIEPILOGO NUMERICO -->
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:20px; text-align:center;">
+                        <tr>
+                            <td style="width:20%; background:#f0f7ff; padding:14px; border:1px solid #dde;">
+                                <div style="font-size:26px; font-weight:bold; color:#1a7abf;"><t t-esc="len(docs)"/></div>
+                                <div style="font-size:10px; color:#555; text-transform:uppercase;">Sessioni</div>
+                            </td>
+                            <td style="width:20%; background:#f0fff0; padding:14px; border:1px solid #dde;">
+                                <div style="font-size:26px; font-weight:bold; color:#28a745;">
+                                    <t t-esc="'%.0f' % sum(d.produzione_giornaliera_kwh for d in docs)"/>
+                                </div>
+                                <div style="font-size:10px; color:#555; text-transform:uppercase;">kWh registrati</div>
+                            </td>
+                            <td style="width:20%; background:#fff8f0; padding:14px; border:1px solid #dde;">
+                                <div style="font-size:26px; font-weight:bold; color:#fd7e14;">
+                                    <t t-esc="sum(d.allarmi_count for d in docs)"/>
+                                </div>
+                                <div style="font-size:10px; color:#555; text-transform:uppercase;">Allarmi totali</div>
+                            </td>
+                            <td style="width:20%; background:#fff0f0; padding:14px; border:1px solid #dde;">
+                                <div style="font-size:26px; font-weight:bold; color:#dc3545;">
+                                    <t t-esc="sum(d.anomalie_count for d in docs)"/>
+                                </div>
+                                <div style="font-size:10px; color:#555; text-transform:uppercase;">Anomalie</div>
+                            </td>
+                            <td style="width:20%; background:#f8f0ff; padding:14px; border:1px solid #dde;">
+                                <div style="font-size:26px; font-weight:bold; color:#6f42c1;">
+                                    <t t-esc="sum(d.durata_minuti for d in docs)"/>
+                                </div>
+                                <div style="font-size:10px; color:#555; text-transform:uppercase;">Min. totali</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- TABELLA SESSIONI -->
+                    <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:20px;">
+                        <thead>
+                            <tr style="background:#1a7abf; color:white;">
+                                <th style="padding:7px 6px; text-align:left;">Rif.</th>
+                                <th style="padding:7px 6px; text-align:left;">Data</th>
+                                <th style="padding:7px 6px; text-align:left;">Impianto</th>
+                                <th style="padding:7px 6px; text-align:left;">Operatore</th>
+                                <th style="padding:7px 6px; text-align:right;">kWh</th>
+                                <th style="padding:7px 6px; text-align:right;">kW</th>
+                                <th style="padding:7px 6px; text-align:center;">All.</th>
+                                <th style="padding:7px 6px; text-align:center;">Anom.</th>
+                                <th style="padding:7px 6px; text-align:center;">Stato</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="doc">
+                                <t t-set="row_bg" t-value="'#fff5f5' if doc.stato_impianto == 'alarm' else '#fffbf0' if doc.stato_impianto in ('warning','parziale') else '#f8f9fa' if doc_index % 2 else ''"/>
+                                <tr t-attf-style="border-bottom:1px solid #eee; background:#{row_bg};">
+                                    <td style="padding:6px; font-family:monospace; font-weight:bold;"><t t-esc="doc.name"/></td>
+                                    <td style="padding:6px;">
+                                        <t t-esc="doc.data_accesso.strftime('%d/%m/%Y %H:%M') if doc.data_accesso else '—'"/>
+                                    </td>
+                                    <td style="padding:6px; font-weight:bold;"><t t-esc="doc.impianto_id.name or '—'"/></td>
+                                    <td style="padding:6px;"><t t-esc="doc.operatore_id.name or '—'"/></td>
+                                    <td style="padding:6px; text-align:right; color:#28a745; font-weight:bold;">
+                                        <t t-esc="'%.1f' % doc.produzione_giornaliera_kwh"/>
+                                    </td>
+                                    <td style="padding:6px; text-align:right;">
+                                        <t t-esc="'%.1f' % doc.potenza_istantanea_kw"/>
+                                    </td>
+                                    <td style="padding:6px; text-align:center; color:#fd7e14; font-weight:bold;">
+                                        <t t-esc="doc.allarmi_count if doc.allarmi_count else '—'"/>
+                                    </td>
+                                    <td style="padding:6px; text-align:center; color:#dc3545; font-weight:bold;">
+                                        <t t-esc="doc.anomalie_count if doc.anomalie_count else '—'"/>
+                                    </td>
+                                    <td style="padding:6px; text-align:center; font-size:9px;">
+                                        <t t-esc="dict(doc._fields['stato_impianto'].selection).get(doc.stato_impianto, '—')"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+
+                    <!-- FOOTER -->
+                    <div style="margin-top:30px; border-top:1px solid #ddd; padding-top:10px; font-size:10px; color:#aaa; display:flex; justify-content:space-between;">
+                        <span>A176LAB S.r.l.</span>
+                        <span>Generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></span>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

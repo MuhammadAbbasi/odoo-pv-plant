@@ -1,0 +1,49 @@
+/* ═══════════════════════════════════════════════════════
+   FV MONITORAGGIO — Stili
+   A176LAB S.r.l.
+════════════════════════════════════════════════════════ */
+
+/* Badge stato impianto nella list */
+.o_field_badge.mon-stato-ok {
+    background: #28a745 !important;
+    color: white !important;
+}
+
+/* Tabella inverter — colori stato */
+.o_list_view .o_data_row.decoration-danger td {
+    background-color: #fff5f5 !important;
+}
+.o_list_view .o_data_row.decoration-warning td {
+    background-color: #fffbf0 !important;
+}
+
+/* Sezione allarmi critici evidenziata */
+.o_field_one2many .o_list_view tr.o_data_row.decoration-danger {
+    font-weight: bold;
+}
+
+/* Stat button allarmi — rosso se > 0 */
+.o_form_view .oe_button_box .oe_stat_button .o_stat_value {
+    font-weight: 700;
+}
+
+/* ── LARGE DISPLAY FORM LAYOUT ──────────────────────────────────
+   On wide/fullscreen monitors (≥992px) form and chatter render
+   side-by-side. Caps chatter width so form area doesn't collapse.
+────────────────────────────────────────────────────────────────── */
+@media (min-width: 992px) {
+    .o_form_view .o_form_sheet_bg {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+    .o_form_view .o_form_sheet {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .o_form_view .o_FormRenderer_chatterContainer,
+    .o_form_view .o_chatter_container,
+    .o_form_view .o_mail_chatter {
+        flex: 0 0 380px !important;
+        max-width: 380px !important;
+    }
+}

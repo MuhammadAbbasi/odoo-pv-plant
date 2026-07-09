@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_fv_sessione_scada" model="ir.sequence">
+        <field name="name">Sessione SCADA</field>
+        <field name="code">fv.sessione.scada</field>
+        <field name="prefix">MON-%(year)s-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+    </record>
+</odoo>

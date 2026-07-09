@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ROOT -->
+    <menuitem id="menu_fv_mon_root"
+              name="Monitoraggio FV"
+              sequence="46"
+              web_icon="fv_monitoraggio,static/description/icon.png"/>
+
+    <!-- SESSIONI -->
+    <menuitem id="menu_fv_mon_sessioni"
+              name="Sessioni SCADA"
+              parent="menu_fv_mon_root"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_mon_oggi"
+              name="📅 Oggi"
+              parent="menu_fv_mon_sessioni"
+              action="action_fv_sessione_oggi"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_mon_all"
+              name="📋 Tutte le Sessioni"
+              parent="menu_fv_mon_sessioni"
+              action="action_fv_sessione_all"
+              sequence="20"/>
+
+    <menuitem id="menu_fv_mon_allarmi"
+              name="🚨 Allarmi Attivi"
+              parent="menu_fv_mon_root"
+              action="action_fv_sessione_allarmi"
+              sequence="20"/>
+
+    <menuitem id="menu_fv_mon_anomalie"
+              name="⚠️ Anomalie Aperte"
+              parent="menu_fv_mon_root"
+              action="action_fv_anomalie_aperte"
+              sequence="30"/>
+
+    <!-- DASHBOARD -->
+    <menuitem id="menu_fv_mon_dashboard"
+              name="Dashboard"
+              parent="menu_fv_mon_root"
+              sequence="80"/>
+
+    <menuitem id="menu_fv_mon_produzione"
+              name="⚡ Produzione"
+              parent="menu_fv_mon_dashboard"
+              action="action_dashboard_produzione"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_mon_allarmi_dash"
+              name="🚨 Allarmi"
+              parent="menu_fv_mon_dashboard"
+              action="action_dashboard_allarmi"
+              sequence="20"/>
+
+</odoo>

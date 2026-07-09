@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pivot sessioni per impianto -->
+    <record id="view_fv_sessione_pivot" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.pivot</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <pivot string="Sessioni per Impianto">
+                <field name="impianto_id" type="row"/>
+                <field name="data_accesso" type="col" interval="month"/>
+                <field name="durata_minuti" type="measure"/>
+                <field name="allarmi_count" type="measure"/>
+                <field name="anomalie_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Grafico produzione per impianto -->
+    <record id="view_fv_sessione_graph" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.graph</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <graph string="Produzione kWh per Impianto" type="bar">
+                <field name="impianto_id" type="row"/>
+                <field name="produzione_giornaliera_kwh" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Grafico allarmi per impianto -->
+    <record id="view_fv_allarmi_graph" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.allarmi.graph</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <graph string="Allarmi per Impianto" type="bar">
+                <field name="impianto_id" type="row"/>
+                <field name="allarmi_count" type="measure"/>
+                <field name="anomalie_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Actions dashboard -->
+    <record id="action_dashboard_produzione" model="ir.actions.act_window">
+        <field name="name">Produzione per Impianto</field>
+        <field name="res_model">fv.sessione.scada</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_ids" eval="[(5,0,0),
+            (0,0,{'view_mode':'graph','view_id':ref('view_fv_sessione_graph')}),
+            (0,0,{'view_mode':'pivot','view_id':ref('view_fv_sessione_pivot')}),
+        ]"/>
+    </record>
+
+    <record id="action_dashboard_allarmi" model="ir.actions.act_window">
+        <field name="name">Allarmi e Anomalie</field>
+        <field name="res_model">fv.sessione.scada</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="view_ids" eval="[(5,0,0),
+            (0,0,{'view_mode':'graph','view_id':ref('view_fv_allarmi_graph')}),
+            (0,0,{'view_mode':'pivot','view_id':ref('view_fv_sessione_pivot')}),
+        ]"/>
+    </record>
+
+</odoo>

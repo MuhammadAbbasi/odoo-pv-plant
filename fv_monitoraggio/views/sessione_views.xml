@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════
+         FORM SESSIONE SCADA
+    ════════════════════════════════════════════════ -->
+    <record id="view_fv_sessione_form" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.form</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_stampa_pdf" type="object"
+                            string="🖨 Stampa PDF Sessione"/>
+                    <!-- Badge stato impianto visibile nell'header -->
+                    <field name="stato_impianto" widget="statusbar"
+                           statusbar_visible="ok,warning,alarm,offline"/>
+                </header>
+                <sheet>
+                    <!-- STAT BUTTONS -->
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-bolt"
+                                type="object" name="action_stampa_pdf">
+                            <field name="inverter_count" widget="statinfo" string="Inverter"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-exclamation-triangle"
+                                type="object" name="action_stampa_pdf">
+                            <field name="allarmi_count" widget="statinfo" string="Allarmi"/>
+                        </button>
+                        <button class="oe_stat_button" icon="fa-bug"
+                                type="object" name="action_stampa_pdf">
+                            <field name="anomalie_count" widget="statinfo" string="Anomalie"/>
+                        </button>
+                    </div>
+
+                    <!-- TITOLO -->
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <!-- Banner stato colorato -->
+                    <div class="mon-stato-ok alert alert-success mb-3"
+                         invisible="stato_impianto != 'ok'">
+                        ✅ Impianto regolare
+                    </div>
+                    <div class="alert alert-warning mb-3"
+                         invisible="stato_impianto != 'warning'">
+                        ⚠️ Anomalia minore rilevata — verificare
+                    </div>
+                    <div class="alert alert-danger mb-3"
+                         invisible="stato_impianto != 'alarm'">
+                        🚨 ALLARME ATTIVO — Intervento necessario
+                    </div>
+                    <div class="alert alert-secondary mb-3"
+                         invisible="stato_impianto != 'offline'">
+                        📴 Impianto non raggiungibile
+                    </div>
+                    <div class="alert alert-info mb-3"
+                         invisible="stato_impianto != 'parziale'">
+                        ⚡ Produzione parziale
+                    </div>
+
+                    <group>
+                        <group string="Accesso SCADA">
+                            <field name="data_accesso"/>
+                            <field name="operatore_id"/>
+                            <field name="piattaforma"/>
+                            <field name="piattaforma_custom"
+                                   invisible="piattaforma != 'custom'"/>
+                            <field name="durata_minuti"/>
+                        </group>
+                        <group string="Impianto">
+                            <field name="impianto_id"/>
+                            <field name="stato_impianto" widget="radio"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <!-- TAB 1: PRODUZIONE -->
+                        <page string="⚡ Produzione" name="produzione">
+                            <group>
+                                <group string="Energia">
+                                    <field name="produzione_giornaliera_kwh"/>
+                                    <field name="produzione_mensile_kwh"/>
+                                    <field name="potenza_istantanea_kw"/>
+                                    <field name="pr_performance_ratio"/>
+                                </group>
+                                <group string="Condizioni">
+                                    <field name="irraggiamento_wm2"/>
+                                    <field name="temperatura_moduli"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- TAB 2: INVERTER -->
+                        <page string="🔌 Inverter" name="inverter">
+                            <field name="riga_inverter_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="inverter_label"/>
+                                    <field name="potenza_kw"/>
+                                    <field name="energia_giorno_kwh"/>
+                                    <field name="tensione_dc_v" optional="show"/>
+                                    <field name="corrente_dc_a" optional="show"/>
+                                    <field name="tensione_ac_v" optional="show"/>
+                                    <field name="temperatura_c" optional="show"/>
+                                    <field name="stringhe_attive" optional="show"/>
+                                    <field name="stringhe_totali" optional="show"/>
+                                    <field name="stato"/>
+                                    <field name="fault_code" optional="show"/>
+                                    <field name="note" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB 3: ALLARMI -->
+                        <page string="🚨 Allarmi" name="allarmi">
+                            <field name="riga_allarme_ids" nolabel="1">
+                                <list editable="bottom"
+                                      decoration-danger="gravita == 'critico'"
+                                      decoration-warning="gravita == 'errore'"
+                                      decoration-info="gravita == 'warning'"
+                                      decoration-muted="risolto == True">
+                                    <field name="data_ora"/>
+                                    <field name="inverter_label"/>
+                                    <field name="fault_code"/>
+                                    <field name="descrizione"/>
+                                    <field name="gravita"/>
+                                    <field name="risolto"/>
+                                    <field name="azione_intrapresa" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB 4: ANOMALIE -->
+                        <page string="⚠️ Anomalie" name="anomalie">
+                            <field name="anomalia_ids" nolabel="1">
+                                <list editable="bottom"
+                                      decoration-danger="priorita == 'urgente'"
+                                      decoration-warning="priorita == 'alta'"
+                                      decoration-muted="stato == 'risolta'">
+                                    <field name="titolo"/>
+                                    <field name="tipo"/>
+                                    <field name="priorita" widget="priority"/>
+                                    <field name="stato"/>
+                                    <field name="intervento_richiesto"/>
+                                    <field name="descrizione" optional="show"/>
+                                    <field name="note_risoluzione" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB 5: TRACKER -->
+                        <page string="🔄 Tracker" name="tracker">
+                            <group>
+                                <field name="has_tracker"/>
+                            </group>
+                            <group invisible="not has_tracker">
+                                <field name="stato_tracker" widget="radio"/>
+                                <field name="note_tracker"/>
+                            </group>
+                        </page>
+
+                        <!-- TAB 6: SCREENSHOT + NOTE -->
+                        <page string="📸 Screenshot e Note" name="screenshot">
+                            <group string="Note Generali">
+                                <field name="note_generali" nolabel="1"
+                                       placeholder="Osservazioni, contesto, comunicazioni con cliente..."/>
+                            </group>
+                            <group string="Screenshot">
+                                <field name="screenshot_ids" widget="many2many_binary" nolabel="1"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════
+         LIST VIEW
+    ════════════════════════════════════════════════ -->
+    <record id="view_fv_sessione_list" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.list</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="stato_impianto == 'alarm'"
+                  decoration-warning="stato_impianto in ('warning','parziale')"
+                  decoration-muted="stato_impianto == 'offline'">
+                <field name="name"/>
+                <field name="data_accesso"/>
+                <field name="impianto_id"/>
+                <field name="piattaforma"/>
+                <field name="operatore_id"/>
+                <field name="produzione_giornaliera_kwh" string="Prod. kWh"/>
+                <field name="potenza_istantanea_kw" string="Pot. kW"/>
+                <field name="allarmi_count" string="Allarmi"/>
+                <field name="anomalie_count" string="Anomalie"/>
+                <field name="stato_impianto"/>
+                <field name="durata_minuti" string="Min." optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════
+         SEARCH VIEW
+    ════════════════════════════════════════════════ -->
+    <record id="view_fv_sessione_search" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.search</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="impianto_id"/>
+                <field name="operatore_id"/>
+                <separator/>
+                <filter string="In Allarme" name="allarme"
+                        domain="[('stato_impianto','=','alarm')]"/>
+                <filter string="Warning" name="warning"
+                        domain="[('stato_impianto','=','warning')]"/>
+                <filter string="Offline" name="offline"
+                        domain="[('stato_impianto','=','offline')]"/>
+                <filter string="Con Anomalie Aperte" name="anomalie"
+                        domain="[('anomalie_count','>',0)]"/>
+                <separator/>
+                <filter string="Oggi" name="oggi"
+                        domain="[('data_accesso','&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter string="Questa Settimana" name="settimana"
+                        domain="[('data_accesso','&gt;=', (context_today()-datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Questo Mese" name="mese"
+                        domain="[('data_accesso','&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <group expand="0" string="Raggruppa per">
+                    <filter string="Impianto" name="g_impianto"
+                            context="{'group_by': 'impianto_id'}"/>
+                    <filter string="Stato" name="g_stato"
+                            context="{'group_by': 'stato_impianto'}"/>
+                    <filter string="Operatore" name="g_operatore"
+                            context="{'group_by': 'operatore_id'}"/>
+                    <filter string="Mese" name="g_mese"
+                            context="{'group_by': 'data_accesso:month'}"/>
+                    <filter string="Piattaforma" name="g_piattaforma"
+                            context="{'group_by': 'piattaforma'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_fv_sessione_all" model="ir.actions.act_window">
+        <field name="name">Tutte le Sessioni</field>
+        <field name="res_model">fv.sessione.scada</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_fv_sessione_search"/>
+    </record>
+
+    <record id="action_fv_sessione_oggi" model="ir.actions.act_window">
+        <field name="name">Sessioni di Oggi</field>
+        <field name="res_model">fv.sessione.scada</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('data_accesso','&gt;=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00'))]</field>
+        <field name="search_view_id" ref="view_fv_sessione_search"/>
+    </record>
+
+    <record id="action_fv_sessione_allarmi" model="ir.actions.act_window">
+        <field name="name">⚠️ Allarmi Attivi</field>
+        <field name="res_model">fv.sessione.scada</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('stato_impianto','in',['alarm','warning','offline'])]</field>
+        <field name="search_view_id" ref="view_fv_sessione_search"/>
+    </record>
+
+</odoo>

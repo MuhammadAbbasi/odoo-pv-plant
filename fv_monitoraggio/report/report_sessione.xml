@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="report_sessione_action" model="ir.actions.report">
+        <field name="name">Report Sessione SCADA</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fv_monitoraggio.report_sessione_template</field>
+        <field name="report_file">fv_monitoraggio.report_sessione_template</field>
+        <field name="binding_model_id" ref="fv_monitoraggio.model_fv_sessione_scada"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <template id="report_sessione_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <!-- INTESTAZIONE -->
+                        <div style="border-bottom:3px solid #1a7abf; padding-bottom:12px; margin-bottom:20px;">
+                            <table style="width:100%;">
+                                <tr>
+                                    <td style="width:65%;">
+                                        <h2 style="color:#1a7abf; margin:0;">LOG MONITORAGGIO SCADA</h2>
+                                        <h3 style="margin:4px 0 0 0;"><t t-esc="doc.name"/></h3>
+                                    </td>
+                                    <td style="text-align:right; vertical-align:top;">
+                                        <div style="font-size:11px; color:#888;">
+                                            <t t-esc="doc.data_accesso.strftime('%d/%m/%Y %H:%M') if doc.data_accesso else ''"/>
+                                        </div>
+                                        <div style="margin-top:4px;">
+                                            <t t-set="stato_color" t-value="'#28a745' if doc.stato_impianto == 'ok' else '#ffc107' if doc.stato_impianto == 'warning' else '#dc3545' if doc.stato_impianto == 'alarm' else '#6c757d'"/>
+                                            <span t-attf-style="display:inline-block; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:bold; background-color:#{stato_color}; color:white;">
+                                                <t t-esc="dict(doc._fields['stato_impianto'].selection).get(doc.stato_impianto, '')"/>
+                                            </span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- DATI ACCESSO -->
+                        <table style="width:100%; border-collapse:collapse; margin-bottom:16px; font-size:11px;">
+                            <tr style="background:#f0f7ff;">
+                                <td style="padding:7px 10px; font-weight:bold; border:1px solid #dde; width:25%;">Impianto</td>
+                                <td style="padding:7px 10px; border:1px solid #dde;"><t t-esc="doc.impianto_id.name or '—'"/></td>
+                                <td style="padding:7px 10px; font-weight:bold; border:1px solid #dde; width:25%;">Operatore</td>
+                                <td style="padding:7px 10px; border:1px solid #dde;"><t t-esc="doc.operatore_id.name or '—'"/></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:7px 10px; font-weight:bold; border:1px solid #dde;">Piattaforma</td>
+                                <td style="padding:7px 10px; border:1px solid #dde;">
+                                    <t t-esc="dict(doc._fields['piattaforma'].selection).get(doc.piattaforma, '—')"/>
+                                    <t t-if="doc.piattaforma_custom"> — <t t-esc="doc.piattaforma_custom"/></t>
+                                </td>
+                                <td style="padding:7px 10px; font-weight:bold; border:1px solid #dde;">Durata</td>
+                                <td style="padding:7px 10px; border:1px solid #dde;"><t t-esc="doc.durata_minuti"/> min</td>
+                            </tr>
+                        </table>
+
+                        <!-- PRODUZIONE -->
+                        <div style="margin-bottom:16px;">
+                            <div style="font-weight:bold; color:#1a7abf; border-bottom:1px solid #dde; padding-bottom:4px; margin-bottom:8px; font-size:12px;">
+                                ⚡ DATI DI PRODUZIONE
+                            </div>
+                            <table style="width:100%; border-collapse:collapse; font-size:11px;">
+                                <tr>
+                                    <td style="width:25%; padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Prod. Giornaliera</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde; font-weight:bold; color:#1a7abf;"><t t-esc="'%.2f' % doc.produzione_giornaliera_kwh"/> kWh</td>
+                                    <td style="width:25%; padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Prod. Mensile</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde;"><t t-esc="'%.2f' % doc.produzione_mensile_kwh"/> kWh</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Potenza Istantanea</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde;"><t t-esc="'%.2f' % doc.potenza_istantanea_kw"/> kW</td>
+                                    <td style="padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Performance Ratio</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde;"><t t-esc="'%.1f' % doc.pr_performance_ratio"/> %</td>
+                                </tr>
+                                <tr t-if="doc.irraggiamento_wm2 or doc.temperatura_moduli">
+                                    <td style="padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Irraggiamento</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde;"><t t-esc="'%.1f' % doc.irraggiamento_wm2"/> W/m²</td>
+                                    <td style="padding:6px 8px; background:#f0f7ff; border:1px solid #dde; font-weight:bold;">Temp. Moduli</td>
+                                    <td style="padding:6px 8px; border:1px solid #dde;"><t t-esc="'%.1f' % doc.temperatura_moduli"/> °C</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <!-- INVERTER -->
+                        <t t-if="doc.riga_inverter_ids">
+                            <div style="margin-bottom:16px;">
+                                <div style="font-weight:bold; color:#1a7abf; border-bottom:1px solid #dde; padding-bottom:4px; margin-bottom:8px; font-size:12px;">
+                                    🔌 DATI INVERTER
+                                </div>
+                                <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                                    <thead>
+                                        <tr style="background:#1a7abf; color:white;">
+                                            <th style="padding:5px 6px; text-align:left;">Inverter</th>
+                                            <th style="padding:5px 6px; text-align:right;">Pot. (kW)</th>
+                                            <th style="padding:5px 6px; text-align:right;">En. Oggi (kWh)</th>
+                                            <th style="padding:5px 6px; text-align:right;">V DC</th>
+                                            <th style="padding:5px 6px; text-align:right;">A DC</th>
+                                            <th style="padding:5px 6px; text-align:right;">Temp °C</th>
+                                            <th style="padding:5px 6px; text-align:center;">Stato</th>
+                                            <th style="padding:5px 6px; text-align:left;">Fault</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.riga_inverter_ids" t-as="inv">
+                                            <t t-set="row_bg" t-value="'#fff5f5' if inv.stato == 'fault' else '#fffbf0' if inv.stato == 'warning' else '#f8f9fa' if inv_index % 2 else ''"/>
+                                            <tr t-attf-style="border-bottom:1px solid #eee; background:#{row_bg};">
+                                                <td style="padding:5px 6px; font-weight:bold;"><t t-esc="inv.inverter_label"/></td>
+                                                <td style="padding:5px 6px; text-align:right;"><t t-esc="'%.2f' % inv.potenza_kw"/></td>
+                                                <td style="padding:5px 6px; text-align:right;"><t t-esc="'%.2f' % inv.energia_giorno_kwh"/></td>
+                                                <td style="padding:5px 6px; text-align:right;"><t t-esc="'%.1f' % inv.tensione_dc_v"/></td>
+                                                <td style="padding:5px 6px; text-align:right;"><t t-esc="'%.2f' % inv.corrente_dc_a"/></td>
+                                                <td style="padding:5px 6px; text-align:right;"><t t-esc="'%.1f' % inv.temperatura_c"/></td>
+                                                <td style="padding:5px 6px; text-align:center;">
+                                                    <t t-esc="dict(inv._fields['stato'].selection).get(inv.stato, '—')"/>
+                                                </td>
+                                                <td style="padding:5px 6px; font-family:monospace; color:#dc3545;"><t t-esc="inv.fault_code or ''"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+
+                        <!-- ALLARMI -->
+                        <t t-if="doc.riga_allarme_ids">
+                            <div style="margin-bottom:16px;">
+                                <div style="font-weight:bold; color:#dc3545; border-bottom:1px solid #dde; padding-bottom:4px; margin-bottom:8px; font-size:12px;">
+                                    🚨 ALLARMI / FAULT CODES
+                                </div>
+                                <table style="width:100%; border-collapse:collapse; font-size:10px;">
+                                    <thead>
+                                        <tr style="background:#dc3545; color:white;">
+                                            <th style="padding:5px 6px; text-align:left;">Data/Ora</th>
+                                            <th style="padding:5px 6px; text-align:left;">Dispositivo</th>
+                                            <th style="padding:5px 6px; text-align:left;">Fault Code</th>
+                                            <th style="padding:5px 6px; text-align:left;">Descrizione</th>
+                                            <th style="padding:5px 6px; text-align:left;">Gravità</th>
+                                            <th style="padding:5px 6px; text-align:center;">Risolto</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="doc.riga_allarme_ids" t-as="al">
+                                            <tr t-attf-style="border-bottom:1px solid #eee; background:#{('#fff5f5' if al.gravita == 'critico' else '#fffbf0' if al.gravita == 'errore' else '') if not al.risolto else '#f0fff0'};">
+                                                <td style="padding:5px 6px;">
+                                                    <t t-esc="al.data_ora.strftime('%d/%m %H:%M') if al.data_ora else '—'"/>
+                                                </td>
+                                                <td style="padding:5px 6px;"><t t-esc="al.inverter_label or '—'"/></td>
+                                                <td style="padding:5px 6px; font-family:monospace; font-weight:bold;"><t t-esc="al.fault_code"/></td>
+                                                <td style="padding:5px 6px;"><t t-esc="al.descrizione"/></td>
+                                                <td style="padding:5px 6px;">
+                                                    <t t-esc="dict(al._fields['gravita'].selection).get(al.gravita, '—')"/>
+                                                </td>
+                                                <td style="padding:5px 6px; text-align:center;">
+                                                    <t t-if="al.risolto">✅</t>
+                                                    <t t-else="">❌</t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+
+                        <!-- ANOMALIE -->
+                        <t t-if="doc.anomalia_ids">
+                            <div style="margin-bottom:16px;">
+                                <div style="font-weight:bold; color:#fd7e14; border-bottom:1px solid #dde; padding-bottom:4px; margin-bottom:8px; font-size:12px;">
+                                    ⚠️ ANOMALIE RILEVATE
+                                </div>
+                                <t t-foreach="doc.anomalia_ids" t-as="an">
+                                    <div t-attf-style="margin-bottom:8px; padding:8px; border-left:4px solid #{('#dc3545' if an.priorita == 'urgente' else '#ffc107' if an.priorita == 'alta' else '#6c757d')}; background:#fafafa; font-size:11px;">
+                                        <strong><t t-esc="an.titolo"/></strong>
+                                        — <t t-esc="dict(an._fields['tipo'].selection).get(an.tipo, '')"/>
+                                        — Priorità: <t t-esc="dict(an._fields['priorita'].selection).get(an.priorita, '')"/>
+                                        — Stato: <t t-esc="dict(an._fields['stato'].selection).get(an.stato, '')"/>
+                                        <t t-if="an.intervento_richiesto">
+                                            — <strong style="color:#dc3545;">⚡ INTERVENTO RICHIESTO</strong>
+                                        </t>
+                                        <t t-if="an.descrizione">
+                                            <div style="margin-top:4px; color:#555;"><t t-esc="an.descrizione"/></div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <!-- NOTE -->
+                        <t t-if="doc.note_generali">
+                            <div style="margin-bottom:16px; background:#f9f9f9; border:1px solid #dde; padding:10px; border-radius:4px; font-size:11px;">
+                                <strong>NOTE:</strong> <t t-esc="doc.note_generali"/>
+                            </div>
+                        </t>
+
+                        <!-- FOOTER -->
+                        <div style="margin-top:30px; border-top:1px solid #ddd; padding-top:10px; font-size:10px; color:#aaa; display:flex; justify-content:space-between;">
+                            <span>A176LAB S.r.l.</span>
+                            <span>Generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></span>
+                        </div>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
