@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Aggiunge smart buttons e tab SCADA al form intervento -->
+    <record id="view_fv_intervento_form_link" model="ir.ui.view">
+        <field name="name">fv.intervento.form.link</field>
+        <field name="model">fv.intervento</field>
+        <field name="inherit_id" ref="fv_interventi.view_fv_intervento_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button sessioni SCADA -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_sessioni" type="object"
+                        class="oe_stat_button" icon="fa-desktop"
+                        invisible="sessioni_count == 0">
+                    <field name="sessioni_count" widget="statinfo" string="Sessioni SCADA"/>
+                </button>
+            </xpath>
+
+            <!-- Pulsante "Verifica Post-Intervento" nell'header -->
+            <xpath expr="//header/button[@name='action_stampa_pdf']" position="before">
+                <button name="action_crea_sessione_post" type="object"
+                        string="📡 Verifica SCADA Post"
+                        invisible="state != 'completato'"/>
+            </xpath>
+
+            <!-- Tab SCADA nel notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="📡 Sessioni SCADA" name="scada_link">
+                    <group string="Origine">
+                        <field name="sessione_origine_id"
+                               options="{'no_create': True}"
+                               readonly="1"
+                               invisible="not sessione_origine_id"/>
+                    </group>
+                    <group string="Sessioni Collegate">
+                        <field name="sessione_ids" nolabel="1"
+                               options="{'no_create': True}">
+                            <list>
+                                <field name="name"/>
+                                <field name="data_accesso"/>
+                                <field name="piattaforma"/>
+                                <field name="produzione_giornaliera_kwh" string="kWh"/>
+                                <field name="allarmi_count" string="Allarmi"/>
+                                <field name="stato_impianto"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Aggiunge colonna sessione_origine in list view -->
+    <record id="view_fv_intervento_list_link" model="ir.ui.view">
+        <field name="name">fv.intervento.list.link</field>
+        <field name="model">fv.intervento</field>
+        <field name="inherit_id" ref="fv_interventi.view_fv_intervento_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="sessioni_count" string="SCADA" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

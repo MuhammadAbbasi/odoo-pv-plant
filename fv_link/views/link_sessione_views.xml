@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Aggiunge smart buttons e tab interventi al form sessione SCADA -->
+    <record id="view_fv_sessione_form_link" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.form.link</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="inherit_id" ref="fv_monitoraggio.view_fv_sessione_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button interventi -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_interventi" type="object"
+                        class="oe_stat_button" icon="fa-wrench"
+                        invisible="interventi_count == 0">
+                    <field name="interventi_count" widget="statinfo" string="Interventi"/>
+                </button>
+            </xpath>
+
+            <!-- Pulsante genera intervento nell'header -->
+            <xpath expr="//header/button[@name='action_stampa_pdf']" position="before">
+                <button name="action_genera_intervento" type="object"
+                        string="🔧 Genera Intervento"
+                        invisible="stato_impianto == 'ok'"
+                        class="btn-warning"/>
+            </xpath>
+
+            <!-- Tab interventi nel notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="🔧 Interventi Collegati" name="interventi_link">
+
+                    <!-- Banner se ci sono anomalie che richiedono intervento -->
+                    <div class="alert alert-warning"
+                         invisible="not anomalia_ids">
+                        <strong>⚡ Anomalie che richiedono intervento:</strong>
+                        <field name="anomalia_ids" nolabel="1"
+                               domain="[('intervento_richiesto','=',True),('stato','!=','risolta')]">
+                            <list>
+                                <field name="titolo"/>
+                                <field name="tipo"/>
+                                <field name="priorita" widget="priority"/>
+                                <field name="stato"/>
+                                <button name="action_genera_intervento" type="object"
+                                        string="→ Crea Intervento"
+                                        class="btn-sm btn-warning"/>
+                            </list>
+                        </field>
+                    </div>
+
+                    <!-- Intervento di origine (se questa sessione è post-intervento) -->
+                    <group string="Intervento di Riferimento"
+                           invisible="not intervento_origine_id">
+                        <field name="intervento_origine_id" readonly="1"/>
+                    </group>
+
+                    <!-- Lista interventi collegati -->
+                    <group string="Interventi Collegati">
+                        <field name="intervento_ids" nolabel="1"
+                               options="{'no_create': True}">
+                            <list>
+                                <field name="name"/>
+                                <field name="data_intervento"/>
+                                <field name="tipo_intervento"/>
+                                <field name="tecnico_id"/>
+                                <field name="priorita" widget="priority"/>
+                                <field name="state"/>
+                            </list>
+                        </field>
+                    </group>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Aggiunge colonna interventi in list view sessione -->
+    <record id="view_fv_sessione_list_link" model="ir.ui.view">
+        <field name="name">fv.sessione.scada.list.link</field>
+        <field name="model">fv.sessione.scada</field>
+        <field name="inherit_id" ref="fv_monitoraggio.view_fv_sessione_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stato_impianto']" position="before">
+                <field name="interventi_count" string="Interv." optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Aggiunge pulsante "Genera Intervento" nella list anomalie standalone -->
+    <record id="view_fv_anomalia_list_link" model="ir.ui.view">
+        <field name="name">fv.anomalia.list.link</field>
+        <field name="model">fv.anomalia</field>
+        <field name="inherit_id" ref="fv_monitoraggio.view_fv_anomalia_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="intervento_id" optional="show" string="Intervento"/>
+                <button name="action_genera_intervento" type="object"
+                        string="→ Intervento"
+                        invisible="intervento_id != False or stato == 'risolta'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
