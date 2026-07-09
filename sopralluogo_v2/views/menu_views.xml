@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sopralluogo_root" name="Sopralluoghi" sequence="90"
+              web_icon="sopralluogo_v2,static/description/icon.png"/>
+
+    <!-- MODALITA CANTIERE: primo e ben visibile -->
+    <menuitem id="menu_sopralluogo_cantiere_mobile" name="📱 Modalità Cantiere"
+              parent="menu_sopralluogo_root"
+              action="action_sopralluogo_cantiere_mobile"
+              sequence="1"/>
+
+    <menuitem id="menu_sopralluogo_mobile" name="📲 Modalità Mobile"
+              parent="menu_sopralluogo_root"
+              action="action_sopralluogo_mobile"
+              sequence="2"/>
+
+    <menuitem id="menu_sopralluogo_dashboard" name="Dashboard"
+              parent="menu_sopralluogo_root"
+              action="action_sopralluogo_dashboard" sequence="5"/>
+
+    <menuitem id="menu_sopralluogo_verbali" name="Verbali"
+              parent="menu_sopralluogo_root" sequence="10"/>
+    <menuitem id="menu_sopralluogo_verbale_list" name="Tutti i Verbali"
+              parent="menu_sopralluogo_verbali"
+              action="action_sopralluogo_verbale" sequence="10"/>
+
+    <menuitem id="menu_sopralluogo_cantieri_root" name="Cantieri"
+              parent="menu_sopralluogo_root" sequence="20"/>
+    <menuitem id="menu_sopralluogo_cantieri" name="Cantieri"
+              parent="menu_sopralluogo_cantieri_root"
+              action="action_sopralluogo_cantieri" sequence="10"/>
+    <menuitem id="menu_sopralluogo_attivita" name="Attivita"
+              parent="menu_sopralluogo_cantieri_root"
+              action="action_sopralluogo_attivita" sequence="20"/>
+    <menuitem id="menu_sopralluogo_registro_attivita" name="Registro Attivita"
+              parent="menu_sopralluogo_cantieri_root"
+              action="action_sopralluogo_registro_attivita" sequence="30"/>
+
+    <menuitem id="menu_sopralluogo_risorse_root" name="Risorse"
+              parent="menu_sopralluogo_root" sequence="30"/>
+    <menuitem id="menu_sopralluogo_risorse" name="Risorse"
+              parent="menu_sopralluogo_risorse_root"
+              action="action_sopralluogo_risorse" sequence="10"/>
+    <menuitem id="menu_sopralluogo_certificazioni" name="Certificazioni"
+              parent="menu_sopralluogo_risorse_root"
+              action="action_certificazione_all" sequence="20"/>
+
+    <menuitem id="menu_sopralluogo_foto" name="Archivio Foto"
+              parent="menu_sopralluogo_root"
+              action="action_sopralluogo_foto_allegati" sequence="40"/>
+
+    <menuitem id="menu_sopralluogo_config" name="Configurazione"
+              parent="menu_sopralluogo_root" sequence="100"/>
+    <menuitem id="menu_sopralluogo_tipologia_visita" name="Tipologie Visita"
+              parent="menu_sopralluogo_config"
+              action="action_sopralluogo_tipologia_visita" sequence="10"/>
+    <menuitem id="menu_sopralluogo_requisiti" name="Requisiti Risorse"
+              parent="menu_sopralluogo_config"
+              action="action_sopralluogo_risorse_requisiti" sequence="20"/>
+    <menuitem id="menu_sopralluogo_checklist_voce" name="Checklist CSE"
+              parent="menu_sopralluogo_config"
+              action="action_checklist_voce" sequence="40"/>
+    <menuitem id="menu_sopralluogo_cert_catalogo" name="Catalogo Certificazioni"
+              parent="menu_sopralluogo_config"
+              action="action_certificazione_catalogo" sequence="30"/>
+
+</odoo>

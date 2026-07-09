@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_verbale_form" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.form</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="arch" type="xml">
+            <form string="Verbale di Sopralluogo">
+                <header>
+                    <button name="action_conferma" string="Conferma" type="object"
+                            class="btn-primary"
+                            invisible="state != 'bozza'"/>
+                    <button name="action_invia_cliente" string="Invia al Cliente" type="object"
+                            class="btn-success"
+                            invisible="state != 'confermato'"/>
+                    <button name="action_stampa_verbale" string="Stampa Verbale" type="object"
+                            class="btn-secondary" icon="fa-print"/>
+                    <button name="action_stampa_dl" string="Stampa DL" type="object"
+                            class="btn-outline-primary" icon="fa-file-pdf-o"/>
+                    <button name="action_stampa_cse" string="Stampa CSE" type="object"
+                            class="btn-outline-danger" icon="fa-file-pdf-o"/>
+                    <button name="action_riporta_bozza" string="Riporta in Bozza" type="object"
+                            invisible="state == 'bozza'"
+                            confirm="Sei sicuro di voler riportare il verbale in bozza?"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="bozza,confermato,inviato"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_registro_attivita" type="object"
+                                class="oe_stat_button" icon="fa-list">
+                            <field name="registro_attivita_count" widget="statinfo" string="Registro"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" string="Riferimento"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Dati Generali">
+                            <field name="data_creazione" readonly="1"/>
+                            <field name="data_visita" required="1"/>
+                            <field name="tipologia_visita_id" options="{'no_create_edit': False}"/>
+                            <field name="tecnico_id" required="1"/>
+                        </group>
+                        <group string="Cantiere e Progetto">
+                            <field name="cantiere_id" required="1" domain="[('is_active','=',True)]"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Allegati" name="allegati">
+                            <field name="foto_ids" widget="one2many">
+                                <list editable="bottom">
+                                    <field name="allegato" widget="image" options="{'size': [64, 64]}" string="Foto"/>
+                                    <field name="name" string="Nome"/>
+                                    <field name="localita" string="Localita"/>
+                                    <field name="gps_lat" string="Lat. GPS" optional="show"/>
+                                    <field name="gps_lon" string="Lon. GPS" optional="show"/>
+                                    <field name="nota_esplicativa" string="Nota"/>
+                                    <field name="data_creazione" readonly="1"/>
+                                </list>
+                            </field>
+                            <p class="text-muted fst-italic mt-2">
+                                <i class="fa fa-info-circle"/> Le coordinate GPS vengono estratte automaticamente dai metadati EXIF delle foto caricate (se presenti).
+                            </p>
+                        </page>
+                        <page string="Attivita" name="attivita">
+                            <field name="attivita_line_ids" widget="one2many">
+                                <list editable="bottom">
+                                    <field name="attivita_id"
+                                           options="{'no_create_edit': False}" required="1"/>
+                                    <field name="stato_avanzamento" string="Avanzamento (%)"/>
+                                    <field name="aziende_coinvolte_id"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Risorse" name="risorse">
+                            <field name="risorsa_line_ids" widget="one2many">
+                                <list editable="bottom" decoration-danger="is_scaduto">
+                                    <field name="risorsa_id"
+                                           domain="[('cantiere_ids','in',[parent.cantiere_id])]"
+                                           required="1"/>
+                                    <field name="tipologia_risorsa" readonly="1" string="Tipo"/>
+                                    <field name="ruolo"/>
+                                    <field name="firma" widget="signature" string="Firma"/>
+                                    <field name="data_ora_firma" readonly="1" string="Data Firma"/>
+                                    <field name="is_scaduto" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <div class="alert alert-warning mt-2" role="alert"
+                                 invisible="not risorsa_line_ids">
+                                <i class="fa fa-exclamation-triangle"/> Le righe in rosso indicano risorse con requisiti scaduti.
+                            </div>
+                        </page>
+                        <page string="Checklist CSE" name="checklist">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div>
+                                    <button name="action_genera_checklist_cse"
+                                            string="Genera Checklist dal Catalogo"
+                                            type="object" class="btn-primary"
+                                            icon="fa-magic"
+                                            invisible="checklist_ids != []"/>
+                                    <button name="action_genera_checklist_cse"
+                                            string="Aggiungi voci mancanti"
+                                            type="object" class="btn-outline-primary btn-sm"
+                                            icon="fa-plus"
+                                            invisible="checklist_ids == []"/>
+                                </div>
+                                <div class="d-flex gap-3" invisible="checklist_totale == 0">
+                                    <span class="badge text-bg-success fs-6">
+                                        <field name="checklist_conformi" readonly="1" nolabel="1"/> Conformi
+                                    </span>
+                                    <span class="badge text-bg-danger fs-6">
+                                        <field name="checklist_non_conformi" readonly="1" nolabel="1"/> Non Conformi
+                                    </span>
+                                    <span class="badge text-bg-secondary fs-6">
+                                        <field name="checklist_percentuale" readonly="1" nolabel="1"/>% Conformita
+                                    </span>
+                                </div>
+                            </div>
+                            <field name="checklist_ids" widget="one2many">
+                                <list editable="bottom"
+                                      decoration-success="esito == 'conforme'"
+                                      decoration-danger="esito == 'non_conforme'"
+                                      decoration-muted="esito == 'non_applicabile'"
+                                      decoration-warning="esito == 'da_verificare'">
+                                    <field name="categoria" readonly="1" string="Categoria"/>
+                                    <field name="name" readonly="1" string="Controllo"/>
+                                    <field name="obbligatoria" readonly="1" string="Obbl."
+                                           widget="boolean" optional="hide"/>
+                                    <field name="esito"
+                                           decoration-success="esito == 'conforme'"
+                                           decoration-danger="esito == 'non_conforme'"
+                                           decoration-muted="esito == 'non_applicabile'"
+                                           decoration-warning="esito == 'da_verificare'"/>
+                                    <field name="note" string="Note / Prescrizioni"
+                                           placeholder="Prescrizioni o osservazioni..."/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Meteo" name="meteo">                            <group>
+                                <group>
+                                    <field name="temperatura" string="Temperatura (C)"/>
+                                    <field name="vento" string="Vento (km/h)"/>
+                                    <field name="condizioni_generali" widget="radio"/>
+                                </group>
+                                <group>
+                                    <div class="spr-meteo-icon-box">
+                                        <span invisible="condizioni_generali != 'sereno'" class="spr-meteo-icon">&#9728;</span>
+                                        <span invisible="condizioni_generali != 'pioggia'" class="spr-meteo-icon">&#9928;</span>
+                                        <span invisible="condizioni_generali != 'neve'" class="spr-meteo-icon">&#10052;</span>
+                                        <span invisible="condizioni_generali != 'nebbia'" class="spr-meteo-icon">&#127787;</span>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_verbale_list" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.list</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="arch" type="xml">
+            <list string="Verbali Sopralluogo"
+                  decoration-muted="state == 'bozza'"
+                  decoration-info="state == 'confermato'"
+                  decoration-success="state == 'inviato'">
+                <field name="name" string="Rif."/>
+                <field name="data_visita"/>
+                <field name="tipologia_visita_id"/>
+                <field name="cantiere_id"/>
+                <field name="project_id" optional="show"/>
+                <field name="partner_id"/>
+                <field name="tecnico_id"/>
+                <field name="state" widget="badge"/>
+                <field name="condizioni_generali" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_verbale_search" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.search</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="arch" type="xml">
+            <search string="Cerca Verbali">
+                <field name="name" string="Riferimento"/>
+                <field name="cantiere_id"/>
+                <field name="partner_id"/>
+                <field name="tecnico_id"/>
+                <field name="tipologia_visita_id"/>
+                <field name="project_id"/>
+                <separator/>
+                <filter string="Bozza" name="filter_bozza" domain="[('state','=','bozza')]"/>
+                <filter string="Confermato" name="filter_confermato" domain="[('state','=','confermato')]"/>
+                <filter string="Inviato" name="filter_inviato" domain="[('state','=','inviato')]"/>
+                <separator/>
+                <filter string="Visita DL" name="filter_dl" domain="[('tipologia_visita_id.name','ilike','DL')]"/>
+                <filter string="Visita CSE" name="filter_cse" domain="[('tipologia_visita_id.name','ilike','CSE')]"/>
+                <group expand="0" string="Raggruppa per">
+                    <filter name="group_stato" string="Stato" context="{'group_by': 'state'}"/>
+                    <filter name="group_cantiere" string="Cantiere" context="{'group_by': 'cantiere_id'}"/>
+                    <filter name="group_progetto" string="Progetto" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_tipologia" string="Tipologia" context="{'group_by': 'tipologia_visita_id'}"/>
+                    <filter name="group_tecnico" string="Tecnico" context="{'group_by': 'tecnico_id'}"/>
+                    <filter name="group_mese" string="Mese" context="{'group_by': 'data_visita:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_verbale" model="ir.actions.act_window">
+        <field name="name">Verbali Sopralluogo</field>
+        <field name="res_model">sopralluogo.verbale</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea il primo verbale di sopralluogo</p>
+            <p>Registra visite DL e CSE, traccia attivita, verifica presenze e invia PDF al cliente.</p>
+        </field>
+    </record>
+
+</odoo>

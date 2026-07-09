@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="sopralluogo.GpsWidget">
+        <button class="btn btn-sm btn-outline-primary spr-gps-btn"
+                t-on-click="acquireGps"
+                title="Acquisisci posizione GPS attuale">
+            <i class="fa fa-map-marker me-1"/>
+            GPS
+        </button>
+    </t>
+</templates>

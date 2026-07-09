@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_risorse_form" model="ir.ui.view">
+        <field name="name">sopralluogo.risorse.form</field>
+        <field name="model">sopralluogo.risorse</field>
+        <field name="arch" type="xml">
+            <form string="Risorsa">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Nome risorsa..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tipologia_risorsa" widget="radio"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="cantiere_ids" widget="many2many_tags"
+                                   domain="[('is_active','=',True)]"/>
+                            <field name="is_scaduto" widget="boolean" readonly="1"
+                                   string="Ha requisiti scaduti"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Certificazioni" name="certificazioni"
+                              invisible="tipologia_risorsa != 'persona'">
+                            <field name="certificazione_ids" widget="one2many">
+                                <list editable="bottom"
+                                      decoration-danger="stato == 'scaduto'"
+                                      decoration-warning="stato == 'in_scadenza'">
+                                    <field name="catalogo_id"
+                                           options="{'no_create': False}"
+                                           string="Certificazione"/>
+                                    <field name="data_emissione" string="Data Emissione"/>
+                                    <field name="durata_mesi" string="Durata (mesi)"/>
+                                    <field name="data_scadenza" string="Scadenza"/>
+                                    <field name="giorni_alla_scadenza" string="Giorni" readonly="1"/>
+                                    <field name="stato" widget="badge" readonly="1"
+                                           string="Stato"/>
+                                    <field name="allegato" widget="binary"
+                                           filename="allegato_nome"
+                                           string="Certificato"/>
+                                    <field name="allegato_nome" column_invisible="1"/>
+                                    <field name="note" optional="show"/>
+                                </list>
+                            </field>
+                            <div class="alert alert-info mt-2" role="alert">
+                                <i class="fa fa-info-circle"/>
+                                Le righe in <span class="text-danger fw-bold">rosso</span>
+                                indicano certificazioni scadute, in
+                                <span class="text-warning fw-bold">arancione</span>
+                                quelle in scadenza entro 30 giorni.
+                            </div>
+                        </page>
+                        <page string="Requisiti" name="requisiti">
+                            <field name="requisito_ids" widget="one2many">
+                                <list editable="bottom"
+                                      decoration-danger="is_scaduto">
+                                    <field name="requisito_id"/>
+                                    <field name="ha_scadenza" column_invisible="1"/>
+                                    <field name="obbligatorio" widget="selection"/>
+                                    <field name="data_scadenza"/>
+                                    <field name="is_scaduto" widget="boolean"
+                                           readonly="1" string="Scaduto"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_risorse_list" model="ir.ui.view">
+        <field name="name">sopralluogo.risorse.list</field>
+        <field name="model">sopralluogo.risorse</field>
+        <field name="arch" type="xml">
+            <list string="Risorse"
+                  decoration-danger="is_scaduto or certificazioni_scadute_count > 0"
+                  decoration-warning="certificazioni_in_scadenza_count > 0">
+                <field name="name"/>
+                <field name="tipologia_risorsa"/>
+                <field name="partner_id"/>
+                <field name="cantiere_ids" widget="many2many_tags"/>
+                <field name="is_scaduto" widget="boolean" string="Req. Scaduti"/>
+                <field name="certificazioni_scadute_count" string="Cert. Scadute"
+                       decoration-danger="certificazioni_scadute_count > 0"/>
+                <field name="certificazioni_in_scadenza_count" string="Cert. in Scad."
+                       decoration-warning="certificazioni_in_scadenza_count > 0"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_risorse_search" model="ir.ui.view">
+        <field name="name">sopralluogo.risorse.search</field>
+        <field name="model">sopralluogo.risorse</field>
+        <field name="arch" type="xml">
+            <search string="Cerca Risorse">
+                <field name="name" string="Nome"/>
+                <field name="cantiere_ids" string="Cantiere"/>
+                <field name="partner_id" string="Cliente"/>
+                <separator/>
+                <filter string="Persone" name="filter_persone"
+                        domain="[('tipologia_risorsa','=','persona')]"/>
+                <filter string="Mezzi / Attrezzature" name="filter_mezzi"
+                        domain="[('tipologia_risorsa','=','mezzo')]"/>
+                <separator/>
+                <filter string="Requisiti Scaduti" name="filter_scaduti"
+                        domain="[('is_scaduto','=',True)]"/>
+                <filter string="Cert. Scadute" name="filter_cert_scadute"
+                        domain="[('certificazioni_scadute_count','>',0)]"/>
+                <filter string="Cert. in Scadenza" name="filter_cert_in_scadenza"
+                        domain="[('certificazioni_in_scadenza_count','>',0)]"/>
+                <group expand="1" string="Raggruppa per">
+                    <filter name="group_cantiere" string="Cantiere"
+                            context="{'group_by': 'cantiere_ids'}"/>
+                    <filter name="group_tipo" string="Tipologia"
+                            context="{'group_by': 'tipologia_risorsa'}"/>
+                    <filter name="group_cliente" string="Cliente"
+                            context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_risorse" model="ir.actions.act_window">
+        <field name="name">Risorse</field>
+        <field name="res_model">sopralluogo.risorse</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sopralluogo_risorse_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aggiungi la prima risorsa</p>
+            <p>Gestisci persone e mezzi con requisiti e certificazioni.</p>
+        </field>
+    </record>
+
+</odoo>

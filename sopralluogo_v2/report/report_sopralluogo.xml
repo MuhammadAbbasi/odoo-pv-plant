@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_sopralluogo_verbale" model="ir.actions.report">
+        <field name="name">Verbale Sopralluogo</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sopralluogo_v2.report_sopralluogo_verbale_base</field>
+        <field name="report_file">sopralluogo_v2.report_sopralluogo_verbale_base</field>
+        <field name="print_report_name">'Verbale_%s' % (object.name.replace('/','_'))</field>
+        <field name="binding_model_id" ref="model_sopralluogo_verbale"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <record id="action_report_sopralluogo_dl" model="ir.actions.report">
+        <field name="name">Verbale DL - Direzione Lavori</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sopralluogo_v2.report_sopralluogo_verbale_dl</field>
+        <field name="report_file">sopralluogo_v2.report_sopralluogo_verbale_dl</field>
+        <field name="print_report_name">'Verbale_DL_%s' % (object.name.replace('/','_'))</field>
+        <field name="binding_model_id" ref="model_sopralluogo_verbale"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <record id="action_report_sopralluogo_cse" model="ir.actions.report">
+        <field name="name">Verbale CSE - Coordinatore Sicurezza</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sopralluogo_v2.report_sopralluogo_verbale_cse</field>
+        <field name="report_file">sopralluogo_v2.report_sopralluogo_verbale_cse</field>
+        <field name="print_report_name">'Verbale_CSE_%s' % (object.name.replace('/','_'))</field>
+        <field name="binding_model_id" ref="model_sopralluogo_verbale"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <record id="action_report_riepilogo_cantiere" model="ir.actions.report">
+        <field name="name">Riepilogo Cantiere</field>
+        <field name="model">sopralluogo.cantieri</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sopralluogo_v2.report_riepilogo_cantiere</field>
+        <field name="report_file">sopralluogo_v2.report_riepilogo_cantiere</field>
+        <field name="print_report_name">'Riepilogo_%s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_sopralluogo_cantieri"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+</odoo>

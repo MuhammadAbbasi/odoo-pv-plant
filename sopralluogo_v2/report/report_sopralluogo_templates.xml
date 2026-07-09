@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- ═══════════════════════════════════════════════════════
+     MACRO COMUNI riutilizzate da entrambi i template
+════════════════════════════════════════════════════════════ -->
+
+<template id="spr_header_comune">
+    <t t-call="web.external_layout">
+        <div class="page">
+            <div t-att-style="header_style">
+                <table style="width:100%"><tr>
+                    <td style="width:62%">
+                        <h2 t-att-style="title_style"><t t-esc="title_text"/></h2>
+                        <t t-if="o.tipologia_visita_id">
+                            <p t-att-style="subtitle_style"><t t-esc="o.tipologia_visita_id.name"/></p>
+                        </t>
+                    </td>
+                    <td style="width:38%;vertical-align:top">
+                        <table style="border:1px solid #dee2e6;font-size:9pt;width:100%">
+                            <tr><td style="background:#f8f9fa;font-weight:600;padding:3px 8px">Riferimento</td><td style="padding:3px 8px"><strong><t t-esc="o.name"/></strong></td></tr>
+                            <tr><td style="background:#f8f9fa;font-weight:600;padding:3px 8px">Data Visita</td><td style="padding:3px 8px"><t t-esc="o.data_visita" t-options='{"widget":"datetime","format":"dd/MM/yyyy HH:mm"}'/></td></tr>
+                            <tr><td style="background:#f8f9fa;font-weight:600;padding:3px 8px">Data Emissione</td><td style="padding:3px 8px"><t t-esc="o.data_creazione" t-options='{"widget":"datetime","format":"dd/MM/yyyy"}'/></td></tr>
+                        </table>
+                    </td>
+                </tr></table>
+            </div>
+
+            <div style="margin-bottom:14px">
+                <p t-att-style="section_title_style">Dati Generali</p>
+                <table style="width:100%;font-size:9pt;border-collapse:collapse">
+                    <tr>
+                        <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:110px">Cantiere</td><td style="padding:4px 8px"><t t-esc="o.cantiere_id.name"/></td>
+                        <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:80px">Cliente</td><td style="padding:4px 8px"><t t-if="o.partner_id"><t t-esc="o.partner_id.name"/></t><t t-else="">n.d.</t></td>
+                    </tr>
+                    <tr>
+                        <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Tecnico</td><td style="padding:4px 8px"><t t-esc="o.tecnico_id.name"/></td>
+                        <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Tipologia</td><td style="padding:4px 8px"><t t-if="o.tipologia_visita_id"><t t-esc="o.tipologia_visita_id.name"/></t><t t-else="">n.d.</t></td>
+                    </tr>
+                    <t t-if="o.project_id">
+                        <tr><td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Progetto</td><td colspan="3" style="padding:4px 8px"><t t-esc="o.project_id.name"/></td></tr>
+                    </t>
+                </table>
+            </div>
+
+            <t t-if="o.temperatura or o.vento or o.condizioni_generali">
+                <div style="margin-bottom:14px">
+                    <p t-att-style="section_title_style">Condizioni Meteorologiche</p>
+                    <table style="width:100%;font-size:9pt;border-collapse:collapse">
+                        <tr>
+                            <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:110px">Temperatura</td>
+                            <td style="padding:4px 8px"><t t-if="o.temperatura"><t t-esc="o.temperatura"/>C</t><t t-else="">n.d.</t></td>
+                            <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:60px">Vento</td>
+                            <td style="padding:4px 8px"><t t-if="o.vento"><t t-esc="o.vento"/> km/h</t><t t-else="">n.d.</t></td>
+                            <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:80px">Condizioni</td>
+                            <td style="padding:4px 8px;font-size:13pt">
+                                <t t-if="o.condizioni_generali == 'sereno'">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px"><circle cx="12" cy="12" r="5" fill="#f39c12"/><g stroke="#f39c12" stroke-width="2"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="4.9" y2="19.1"/></g></svg>
+                                    <b style="color:#e67e22">Sereno</b>
+                                </t>
+                                <t t-elif="o.condizioni_generali == 'pioggia'">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px"><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25" fill="none" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="19" x2="8" y2="21" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="13" x2="8" y2="15" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="19" x2="16" y2="21" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="13" x2="16" y2="15" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="21" x2="12" y2="23" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="15" x2="12" y2="17" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/></svg>
+                                    <b style="color:#2980b9">Pioggia</b>
+                                </t>
+                                <t t-elif="o.condizioni_generali == 'neve'">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px"><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25" fill="none" stroke="#5dade2" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="16" x2="8" y2="16" stroke="#5dade2" stroke-width="3" stroke-linecap="round"/><line x1="16" y1="16" x2="16" y2="16" stroke="#5dade2" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="20" x2="12" y2="20" stroke="#5dade2" stroke-width="3" stroke-linecap="round"/><line x1="8" y1="20" x2="8" y2="20" stroke="#5dade2" stroke-width="3" stroke-linecap="round"/><line x1="16" y1="20" x2="16" y2="20" stroke="#5dade2" stroke-width="3" stroke-linecap="round"/></svg>
+                                    <b style="color:#5dade2">Neve</b>
+                                </t>
+                                <t t-elif="o.condizioni_generali == 'nebbia'">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:4px"><line x1="3" y1="8" x2="21" y2="8" stroke="#95a5a6" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="12" x2="21" y2="12" stroke="#95a5a6" stroke-width="2" stroke-linecap="round"/><line x1="5" y1="16" x2="19" y2="16" stroke="#95a5a6" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="20" x2="17" y2="20" stroke="#95a5a6" stroke-width="2" stroke-linecap="round"/></svg>
+                                    <b style="color:#95a5a6">Nebbia</b>
+                                </t>
+                                <t t-else="">n.d.</t>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </t>
+
+            <t t-if="o.attivita_line_ids">
+                <div style="margin-bottom:14px">
+                    <p t-att-style="section_title_style">Avanzamento Attivita</p>
+                    <table style="width:100%;font-size:9pt;border-collapse:collapse;border:1px solid #dee2e6">
+                        <thead><tr t-att-style="thead_style">
+                            <th style="padding:5px 8px;text-align:left">Attivita</th>
+                            <th style="padding:5px 8px;text-align:left;width:190px">Avanzamento</th>
+                            <th style="padding:5px 8px;text-align:left">Azienda</th>
+                            <th style="padding:5px 8px;text-align:left">Note</th>
+                        </tr></thead>
+                        <tbody>
+                            <t t-foreach="o.attivita_line_ids" t-as="line">
+                                <tr style="border-bottom:1px solid #dee2e6">
+                                    <td style="padding:5px 8px"><t t-esc="line.attivita_id.name"/></td>
+                                    <td style="padding:5px 8px">
+                                        <table style="width:100%;border-collapse:collapse"><tr>
+                                            <td style="width:120px;vertical-align:middle">
+                                                <div style="background:#e9ecef;border-radius:4px;height:13px;overflow:hidden">
+                                                    <div t-att-style="'background:' + bar_color + ';height:13px;border-radius:4px;width:' + str(min(line.stato_avanzamento,100)) + '%'"></div>
+                                                </div>
+                                            </td>
+                                            <td style="padding-left:6px;font-weight:700"><t t-esc="'%.0f' % line.stato_avanzamento"/>%</td>
+                                        </tr></table>
+                                    </td>
+                                    <td style="padding:5px 8px"><t t-if="line.aziende_coinvolte_id"><t t-esc="line.aziende_coinvolte_id.name"/></t><t t-else="">n.d.</t></td>
+                                    <td style="padding:5px 8px"><t t-esc="line.note or ''"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+
+            <t t-if="o.risorsa_line_ids">
+                <div style="margin-bottom:14px">
+                    <p t-att-style="section_title_style">Risorse e Presenze</p>
+                    <table style="width:100%;font-size:9pt;border-collapse:collapse;border:1px solid #dee2e6">
+                        <thead><tr t-att-style="thead_style">
+                            <th style="padding:5px 8px;text-align:left">Nominativo</th>
+                            <th style="padding:5px 8px;text-align:left">Tipo</th>
+                            <th style="padding:5px 8px;text-align:left">Ruolo</th>
+                            <th style="padding:5px 8px;text-align:left;width:155px">Firma</th>
+                            <th style="padding:5px 8px;text-align:left">Data Firma</th>
+                        </tr></thead>
+                        <tbody>
+                            <t t-foreach="o.risorsa_line_ids" t-as="r">
+                                <tr t-attf-style="border-bottom:1px solid #dee2e6;#{'background:#fdecea;' if r.is_scaduto else ''}">
+                                    <td style="padding:5px 8px"><t t-esc="r.risorsa_id.name"/><t t-if="r.is_scaduto"> <span style="background:#e74c3c;color:#fff;font-size:7pt;padding:1px 4px;border-radius:3px">SCADUTO</span></t></td>
+                                    <td style="padding:5px 8px"><t t-if="r.tipologia_risorsa == 'persona'">Persona</t><t t-elif="r.tipologia_risorsa == 'mezzo'">Mezzo</t></td>
+                                    <td style="padding:5px 8px"><t t-esc="r.ruolo or ''"/></td>
+                                    <td style="padding:5px 8px"><t t-if="r.firma"><img t-att-src="'data:image/png;base64,' + r.firma.decode()" style="max-height:50px;max-width:145px"/></t><t t-else=""><div style="border-bottom:1px solid #999;height:38px;width:140px"/></t></td>
+                                    <td style="padding:5px 8px"><t t-if="r.data_ora_firma"><t t-esc="r.data_ora_firma" t-options='{"widget":"datetime","format":"dd/MM/yyyy HH:mm"}'/></t></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+
+            <t t-if="o.foto_ids">
+                <div style="margin-bottom:14px">
+                    <p t-att-style="section_title_style">Documentazione Fotografica</p>
+                    <t t-foreach="o.foto_ids" t-as="foto">
+                        <div style="display:inline-block;vertical-align:top;margin:5px;width:195px;border:1px solid #dee2e6;border-radius:4px;overflow:hidden;page-break-inside:avoid">
+                            <t t-if="foto.allegato"><img t-att-src="'data:image/jpeg;base64,' + foto.allegato.decode()" style="width:195px;height:135px;object-fit:cover;display:block"/></t>
+                            <div style="padding:5px 7px;background:#f8f9fa;font-size:8pt">
+                                <strong><t t-esc="foto.name or 'Foto'"/></strong>
+                                <t t-if="foto.nota_esplicativa"><br/><t t-esc="foto.nota_esplicativa"/></t>
+                                <t t-if="foto.gps_lat and foto.gps_lon">
+                                    <br/><span style="color:#2980b9">GPS: <t t-esc="'%.5f' % foto.gps_lat"/>, <t t-esc="'%.5f' % foto.gps_lon"/></span>
+                                    <br/><a t-attf-href="https://www.google.com/maps?q=#{foto.gps_lat},#{foto.gps_lon}" style="color:#2980b9;font-size:7pt">Apri in Google Maps</a>
+                                </t>
+                                <t t-elif="foto.localita"><br/><t t-esc="foto.localita"/></t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- Sezione extra passata dai template figli -->
+            <t t-if="extra_section" t-call="{{extra_section}}"/>
+
+
+                    <t t-if="o.checklist_ids">
+                        <div style="margin-bottom:14px;page-break-inside:avoid">
+                            <p t-att-style="section_title_style">Checklist Verifiche CSE</p>
+                            <table style="width:100%;font-size:8.5pt;border-collapse:collapse;border:1px solid #dee2e6">
+                                <thead><tr t-att-style="thead_style">
+                                    <th style="padding:5px 8px;text-align:left;width:140px">Categoria</th>
+                                    <th style="padding:5px 8px;text-align:left">Controllo</th>
+                                    <th style="padding:5px 8px;text-align:center;width:90px">Esito</th>
+                                    <th style="padding:5px 8px;text-align:left">Note</th>
+                                </tr></thead>
+                                <tbody>
+                                    <t t-foreach="o.checklist_ids" t-as="riga">
+                                        <tr t-attf-style="border-bottom:1px solid #dee2e6;#{'background:#d1e7dd;' if riga.esito == 'conforme' else 'background:#fdecea;' if riga.esito == 'non_conforme' else 'background:#f8f9fa;' if riga.esito == 'non_applicabile' else 'background:#fff3cd;'}">
+                                            <td style="padding:4px 8px;font-size:8pt;color:#555"><t t-esc="dict([('documentazione','Documentazione'),('dpi','DPI'),('recinzioni','Recinzioni'),('impianti','Impianti El.'),('ponteggi','Ponteggi'),('macchine','Macchine'),('rifiuti','Rifiuti'),('segnaletica','Segnaletica'),('presenze','Presenze'),('emergenza','Emergenza'),('scavi','Scavi'),('quota','Lavori Quota')]).get(riga.categoria or '', riga.categoria or '')"/></td>
+                                            <td style="padding:4px 8px"><t t-esc="riga.name"/><t t-if="riga.obbligatoria"><b style="color:#e74c3c"> *</b></t></td>
+                                            <td style="padding:4px 8px;text-align:center;font-weight:700">
+                                                <t t-if="riga.esito == 'conforme'"><span style="color:#198754">OK</span></t>
+                                                <t t-elif="riga.esito == 'non_conforme'"><span style="color:#dc3545">KO</span></t>
+                                                <t t-elif="riga.esito == 'non_applicabile'"><span style="color:#6c757d">N/A</span></t>
+                                                <t t-else=""><span style="color:#fd7e14">Da verif.</span></t>
+                                            </td>
+                                            <td style="padding:4px 8px;font-style:italic;color:#555;font-size:8pt"><t t-esc="riga.note or ''"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background:#f8f9fa;font-weight:600;border-top:2px solid #dee2e6">
+                                        <td colspan="2" style="padding:5px 8px">Totale: <t t-esc="o.checklist_conformi"/> OK / <t t-esc="o.checklist_non_conformi"/> KO su <t t-esc="o.checklist_totale"/> verifiche</td>
+                                        <td style="padding:5px 8px;text-align:center"><t t-esc="'%.1f' % o.checklist_percentuale"/>%</td>
+                                        <td style="padding:5px 8px;font-size:7pt;color:#888">* = obbligatoria</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </t>
+
+            <div style="margin-top:30px;border-top:1px solid #dee2e6;padding-top:12px">
+                <table style="width:100%"><tr>
+                    <td style="width:50%">
+                        <p style="font-size:8pt;color:#888;margin-bottom:28px"><t t-esc="firma_label"/></p>
+                        <p style="font-weight:600;font-size:9pt;margin:0"><t t-esc="o.tecnico_id.name"/></p>
+                        <div t-att-style="'border-top:1px solid ' + accent_color + ';margin-top:4px;width:200px'"/>
+                    </td>
+                    <td style="text-align:right;vertical-align:bottom">
+                        <small style="color:#aaa">Documento generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></small>
+                    </td>
+                </tr></table>
+            </div>
+        </div>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════════════════
+     TEMPLATE BASE (generico, usato come fallback)
+════════════════════════════════════════════════════════════ -->
+<template id="report_sopralluogo_verbale_base">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="sopralluogo_v2.spr_header_comune">
+                <t t-set="title_text">VERBALE DI SOPRALLUOGO</t>
+                <t t-set="accent_color">#1a5276</t>
+                <t t-set="bar_color">#27ae60</t>
+                <t t-set="header_style">border-bottom:2px solid #1a5276;padding-bottom:8px;margin-bottom:16px</t>
+                <t t-set="title_style">color:#1a5276;margin:0;font-size:18pt;text-transform:uppercase</t>
+                <t t-set="subtitle_style">color:#2980b9;font-size:11pt;margin:4px 0 0;font-weight:600</t>
+                <t t-set="section_title_style">font-weight:700;color:#1a5276;text-transform:uppercase;font-size:9pt;border-bottom:1px solid #aed6f1;padding-bottom:3px;margin-bottom:6px</t>
+                <t t-set="thead_style">background:#1a5276;color:#fff</t>
+                <t t-set="firma_label">Il Tecnico Redattore</t>
+            </t>
+        </t>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════════════════
+     TEMPLATE DL - Direzione Lavori (blu scuro)
+════════════════════════════════════════════════════════════ -->
+<template id="report_sopralluogo_verbale_dl">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="sopralluogo_v2.spr_header_comune">
+                <t t-set="title_text">VERBALE DI SOPRALLUOGO - DL</t>
+                <t t-set="accent_color">#154360</t>
+                <t t-set="bar_color">#1a5276</t>
+                <t t-set="header_style">border-bottom:3px solid #154360;padding-bottom:8px;margin-bottom:16px;background:#eaf2ff;padding:12px;border-radius:4px</t>
+                <t t-set="title_style">color:#154360;margin:0;font-size:18pt;text-transform:uppercase;letter-spacing:1px</t>
+                <t t-set="subtitle_style">color:#1a5276;font-size:11pt;margin:4px 0 0;font-weight:700</t>
+                <t t-set="section_title_style">font-weight:700;color:#154360;text-transform:uppercase;font-size:9pt;border-bottom:2px solid #154360;padding-bottom:3px;margin-bottom:6px</t>
+                <t t-set="thead_style">background:#154360;color:#fff</t>
+                <t t-set="firma_label">Il Direttore dei Lavori</t>
+            </t>
+        </t>
+    </t>
+</template>
+
+<!-- ═══════════════════════════════════════════════════════
+     TEMPLATE CSE - Coordinatore Sicurezza (rosso bordeaux)
+════════════════════════════════════════════════════════════ -->
+<template id="report_sopralluogo_verbale_cse">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="sopralluogo_v2.spr_header_comune">
+                <t t-set="title_text">VERBALE DI SOPRALLUOGO - CSE</t>
+                <t t-set="accent_color">#7b241c</t>
+                <t t-set="bar_color">#c0392b</t>
+                <t t-set="header_style">border-bottom:3px solid #7b241c;padding-bottom:8px;margin-bottom:16px;background:#fdf2f0;padding:12px;border-radius:4px</t>
+                <t t-set="title_style">color:#7b241c;margin:0;font-size:18pt;text-transform:uppercase;letter-spacing:1px</t>
+                <t t-set="subtitle_style">color:#c0392b;font-size:11pt;margin:4px 0 0;font-weight:700</t>
+                <t t-set="section_title_style">font-weight:700;color:#7b241c;text-transform:uppercase;font-size:9pt;border-bottom:2px solid #7b241c;padding-bottom:3px;margin-bottom:6px</t>
+                <t t-set="thead_style">background:#7b241c;color:#fff</t>
+                <t t-set="firma_label">Il Coordinatore per la Sicurezza in Esecuzione (CSE)</t>
+            </t>
+        </t>
+    </t>
+</template>
+
+</odoo>

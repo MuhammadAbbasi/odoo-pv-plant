@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_risorse_requisiti_list" model="ir.ui.view">
+        <field name="name">sopralluogo.risorse.requisiti.list</field>
+        <field name="model">sopralluogo.risorse.requisiti</field>
+        <field name="arch" type="xml">
+            <list string="Requisiti Risorse" editable="top">
+                <field name="name"/>
+                <field name="tipologia_risorsa"/>
+                <field name="ha_scadenza" widget="boolean_toggle"/>
+                <field name="obbligatorio" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_risorse_requisiti_form" model="ir.ui.view">
+        <field name="name">sopralluogo.risorse.requisiti.form</field>
+        <field name="model">sopralluogo.risorse.requisiti</field>
+        <field name="arch" type="xml">
+            <form string="Requisito Risorsa">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="tipologia_risorsa"/>
+                        <field name="ha_scadenza" widget="boolean_toggle"/>
+                        <field name="obbligatorio" widget="boolean_toggle"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_risorse_requisiti" model="ir.actions.act_window">
+        <field name="name">Requisiti Risorse</field>
+        <field name="res_model">sopralluogo.risorse.requisiti</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

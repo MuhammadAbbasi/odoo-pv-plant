@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="report_riepilogo_cantiere">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="c">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div style="border-bottom:2px solid #1a5276;padding-bottom:8px;margin-bottom:16px">
+                        <h2 style="color:#1a5276;margin:0;font-size:18pt;text-transform:uppercase">RIEPILOGO CANTIERE</h2>
+                        <p style="color:#2980b9;font-size:11pt;margin:4px 0 0;font-weight:600"><t t-esc="c.name"/></p>
+                    </div>
+
+                    <div style="margin-bottom:14px">
+                        <p style="font-weight:700;color:#1a5276;text-transform:uppercase;font-size:9pt;border-bottom:1px solid #aed6f1;padding-bottom:3px;margin-bottom:6px">Statistiche Generali</p>
+                        <table style="width:100%;font-size:9pt;border-collapse:collapse">
+                            <tr>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:160px">Totale Sopralluoghi</td>
+                                <td style="padding:4px 8px"><t t-esc="c.sopralluogo_count"/></td>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px;width:160px">Ultimo Sopralluogo</td>
+                                <td style="padding:4px 8px"><t t-if="c.ultimo_sopralluogo"><t t-esc="c.ultimo_sopralluogo" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/></t><t t-else="">n.d.</t></td>
+                            </tr>
+                            <tr>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Attivita in Corso</td>
+                                <td style="padding:4px 8px"><t t-esc="c.attivita_count"/></td>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Avanzamento Medio</td>
+                                <td style="padding:4px 8px"><t t-esc="'%.1f' % c.avanzamento_medio"/>%</td>
+                            </tr>
+                            <tr>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Risorse Coinvolte</td>
+                                <td style="padding:4px 8px"><t t-esc="c.risorse_count"/></td>
+                                <td style="background:#f8f9fa;font-weight:600;padding:4px 8px">Risorse Scadute</td>
+                                <td style="padding:4px 8px"><t t-esc="c.risorse_scadute_count"/></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <t t-if="c.cronoprogramma_ids">
+                        <div style="margin-bottom:14px">
+                            <p style="font-weight:700;color:#1a5276;text-transform:uppercase;font-size:9pt;border-bottom:1px solid #aed6f1;padding-bottom:3px;margin-bottom:6px">Cronoprogramma e Avanzamento</p>
+                            <table style="width:100%;font-size:9pt;border-collapse:collapse;border:1px solid #dee2e6">
+                                <thead><tr style="background:#1a5276;color:#fff">
+                                    <th style="padding:5px 8px;text-align:left">Attivita</th>
+                                    <th style="padding:5px 8px;text-align:left">Inizio Prev.</th>
+                                    <th style="padding:5px 8px;text-align:left">Fine Prev.</th>
+                                    <th style="padding:5px 8px;text-align:left">Inizio Eff.</th>
+                                    <th style="padding:5px 8px;text-align:left">Fine Eff.</th>
+                                    <th style="padding:5px 8px;text-align:left;width:160px">Avanzamento</th>
+                                </tr></thead>
+                                <tbody>
+                                    <t t-foreach="c.cronoprogramma_ids" t-as="crono">
+                                        <tr style="border-bottom:1px solid #dee2e6">
+                                            <td style="padding:5px 8px"><t t-esc="crono.attivita_id.name"/></td>
+                                            <td style="padding:5px 8px"><t t-if="crono.data_inizio_prevista"><t t-esc="crono.data_inizio_prevista" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/></t><t t-else="">-</t></td>
+                                            <td style="padding:5px 8px"><t t-if="crono.data_fine_prevista"><t t-esc="crono.data_fine_prevista" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/></t><t t-else="">-</t></td>
+                                            <td style="padding:5px 8px"><t t-if="crono.data_inizio_effettiva"><t t-esc="crono.data_inizio_effettiva" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/></t><t t-else="">-</t></td>
+                                            <td style="padding:5px 8px"><t t-if="crono.data_fine_effettiva"><t t-esc="crono.data_fine_effettiva" t-options='{"widget":"date","format":"dd/MM/yyyy"}'/></t><t t-else="">-</t></td>
+                                            <td style="padding:5px 8px">
+                                                <table style="width:100%;border-collapse:collapse"><tr>
+                                                    <td style="width:90px">
+                                                        <div style="background:#e9ecef;border-radius:4px;height:12px;overflow:hidden">
+                                                            <div t-attf-style="background:#27ae60;height:12px;border-radius:4px;width:#{min(crono.stato_avanzamento,100)}%"></div>
+                                                        </div>
+                                                    </td>
+                                                    <td style="padding-left:5px;font-weight:700;font-size:8pt"><t t-esc="'%.0f' % crono.stato_avanzamento"/>%</td>
+                                                </tr></table>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <t t-if="c.sopralluogo_ids">
+                        <div style="margin-bottom:14px">
+                            <p style="font-weight:700;color:#1a5276;text-transform:uppercase;font-size:9pt;border-bottom:1px solid #aed6f1;padding-bottom:3px;margin-bottom:6px">Storico Sopralluoghi</p>
+                            <table style="width:100%;font-size:9pt;border-collapse:collapse;border:1px solid #dee2e6">
+                                <thead><tr style="background:#1a5276;color:#fff">
+                                    <th style="padding:5px 8px;text-align:left">Riferimento</th>
+                                    <th style="padding:5px 8px;text-align:left">Data</th>
+                                    <th style="padding:5px 8px;text-align:left">Tipologia</th>
+                                    <th style="padding:5px 8px;text-align:left">Tecnico</th>
+                                    <th style="padding:5px 8px;text-align:left">Stato</th>
+                                    <th style="padding:5px 8px;text-align:left">Meteo</th>
+                                </tr></thead>
+                                <tbody>
+                                    <t t-foreach="c.sopralluogo_ids.sorted('data_visita')" t-as="v">
+                                        <tr style="border-bottom:1px solid #dee2e6">
+                                            <td style="padding:5px 8px"><strong><t t-esc="v.name"/></strong></td>
+                                            <td style="padding:5px 8px"><t t-esc="v.data_visita" t-options='{"widget":"datetime","format":"dd/MM/yyyy"}'/></td>
+                                            <td style="padding:5px 8px"><t t-if="v.tipologia_visita_id"><t t-esc="v.tipologia_visita_id.name"/></t><t t-else="">-</t></td>
+                                            <td style="padding:5px 8px"><t t-esc="v.tecnico_id.name"/></td>
+                                            <td style="padding:5px 8px">
+                                                <t t-if="v.state == 'bozza'"><span style="background:#6c757d;color:#fff;padding:2px 6px;border-radius:3px;font-size:7pt">Bozza</span></t>
+                                                <t t-elif="v.state == 'confermato'"><span style="background:#0d6efd;color:#fff;padding:2px 6px;border-radius:3px;font-size:7pt">Confermato</span></t>
+                                                <t t-elif="v.state == 'inviato'"><span style="background:#198754;color:#fff;padding:2px 6px;border-radius:3px;font-size:7pt">Inviato</span></t>
+                                            </td>
+                                            <td style="padding:5px 8px">
+                                                <t t-if="v.condizioni_generali == 'sereno'">&#9728;</t>
+                                                <t t-elif="v.condizioni_generali == 'pioggia'">&#127783;</t>
+                                                <t t-elif="v.condizioni_generali == 'neve'">&#10052;</t>
+                                                <t t-elif="v.condizioni_generali == 'nebbia'">&#127787;</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <div style="margin-top:30px;border-top:1px solid #dee2e6;padding-top:12px;text-align:right">
+                        <small style="color:#aaa">Documento generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></small>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </t>
+</template>
+</odoo>

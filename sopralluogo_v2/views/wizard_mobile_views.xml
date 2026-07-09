@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══ WIZARD ATTIVITA ══════════════════════════════════════════════ -->
+    <record id="view_wizard_attivita_form" model="ir.ui.view">
+        <field name="name">sopralluogo.wizard.attivita.form</field>
+        <field name="model">sopralluogo.wizard.attivita</field>
+        <field name="arch" type="xml">
+            <form string="Aggiungi / Modifica Attivita">
+                <sheet>
+                    <div class="alert alert-info mb-3"
+                         invisible="not riga_esistente_id">
+                        <i class="fa fa-pencil me-1"/>
+                        Attivita gia presente — i valori verranno aggiornati.
+                    </div>
+                    <group>
+                        <field name="verbale_id" invisible="1"/>
+                        <field name="riga_esistente_id" invisible="1"/>
+                        <field name="attivita_id" required="1"
+                               string="Attivita"
+                               options="{'no_create_edit': False}"/>
+                        <field name="stato_avanzamento"
+                               string="Avanzamento (%)"
+                               widget="integer"/>
+                        <field name="aziende_coinvolte_id"
+                               string="Azienda Coinvolta"/>
+                        <field name="note" string="Note"
+                               placeholder="Note o osservazioni..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_salva" type="object"
+                            string="Salva" class="btn-primary"/>
+                    <button special="cancel" string="Annulla"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ WIZARD RISORSA ═══════════════════════════════════════════════ -->
+    <record id="view_wizard_risorsa_form" model="ir.ui.view">
+        <field name="name">sopralluogo.wizard.risorsa.form</field>
+        <field name="model">sopralluogo.wizard.risorsa</field>
+        <field name="arch" type="xml">
+            <form string="Aggiungi / Modifica Risorsa">
+                <sheet>
+                    <div class="alert alert-danger mb-3"
+                         invisible="not is_scaduto">
+                        <i class="fa fa-exclamation-triangle me-1"/>
+                        Attenzione: questa risorsa ha requisiti scaduti!
+                    </div>
+                    <div class="alert alert-info mb-3"
+                         invisible="not risorsa_id">
+                        <i class="fa fa-pencil me-1"/>
+                        Risorsa gia presente — i valori verranno aggiornati.
+                    </div>
+                    <group>
+                        <field name="verbale_id" invisible="1"/>
+                        <field name="risorsa_id" required="1"
+                               string="Risorsa"/>
+                        <field name="tipologia_risorsa" readonly="1"
+                               string="Tipologia"/>
+                        <field name="ruolo" string="Ruolo"
+                               placeholder="Es. Capo cantiere"/>
+                        <field name="is_scaduto" invisible="1"/>
+                    </group>
+                    <group string="Firma">
+                        <field name="firma" widget="signature" nolabel="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_salva" type="object"
+                            string="Salva" class="btn-primary"/>
+                    <button special="cancel" string="Annulla"
+                            class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- DOCUMENTAZIONE DI CANTIERE -->
+        <record id="cl_doc_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">documentazione</field>
+            <field name="name">Piano di Sicurezza e Coordinamento (PSC) presente in cantiere</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare che il PSC sia disponibile, aggiornato e firmato dal CSP.</field>
+        </record>
+        <record id="cl_doc_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">documentazione</field>
+            <field name="name">Piani Operativi di Sicurezza (POS) di tutte le imprese presenti</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Ogni impresa esecutrice deve avere il proprio POS approvato dal CSE.</field>
+        </record>
+        <record id="cl_doc_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">documentazione</field>
+            <field name="name">Notifica preliminare esposta in cantiere</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare che la notifica preliminare sia affissa in modo visibile all'ingresso.</field>
+        </record>
+        <record id="cl_doc_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">documentazione</field>
+            <field name="name">Fascicolo dell'opera disponibile e aggiornato</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_doc_05" model="sopralluogo.checklist.voce">
+            <field name="categoria">documentazione</field>
+            <field name="name">Registro degli infortuni presente e aggiornato</field>
+            <field name="sequence">50</field><field name="obbligatoria" eval="True"/>
+        </record>
+
+        <!-- DPI -->
+        <record id="cl_dpi_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">dpi</field>
+            <field name="name">Lavoratori dotati di elmetto di protezione</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare uso corretto degli elmetti su tutti i lavoratori presenti.</field>
+        </record>
+        <record id="cl_dpi_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">dpi</field>
+            <field name="name">Lavoratori dotati di calzature antinfortunistiche</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_dpi_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">dpi</field>
+            <field name="name">Indumenti ad alta visibilita indossati correttamente</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_dpi_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">dpi</field>
+            <field name="name">DPI specifici per lavorazioni in corso (otoprotettori, maschere, guanti)</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_dpi_05" model="sopralluogo.checklist.voce">
+            <field name="categoria">dpi</field>
+            <field name="name">Imbracature e DPI anticaduta per lavori in quota</field>
+            <field name="sequence">50</field><field name="obbligatoria" eval="False"/>
+            <field name="note_guida">Verificare certificazione CE e data di scadenza delle imbracature.</field>
+        </record>
+
+        <!-- RECINZIONI E ACCESSI -->
+        <record id="cl_rec_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">recinzioni</field>
+            <field name="name">Recinzione perimetrale del cantiere integra e adeguata</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_rec_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">recinzioni</field>
+            <field name="name">Accesso al cantiere controllato e segnalato</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_rec_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">recinzioni</field>
+            <field name="name">Viabilita interna al cantiere sicura e segnalata</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_rec_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">recinzioni</field>
+            <field name="name">Baraccamenti e locali di servizio in condizioni adeguate</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+        <!-- IMPIANTI ELETTRICI -->
+        <record id="cl_ele_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">impianti</field>
+            <field name="name">Quadro elettrico di cantiere conforme e protetto</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare presenza di interruttori differenziali e magnetotermici. Chiusura con chiave.</field>
+        </record>
+        <record id="cl_ele_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">impianti</field>
+            <field name="name">Impianto di messa a terra realizzato e denunciato</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_ele_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">impianti</field>
+            <field name="name">Cavi e prolunghe in buono stato, senza giunzioni volanti</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_ele_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">impianti</field>
+            <field name="name">Protezione contro le scariche atmosferiche verificata</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+        <!-- PONTEGGI -->
+        <record id="cl_pont_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">ponteggi</field>
+            <field name="name">Piano di montaggio, uso e smontaggio (Pi.M.U.S.) presente</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_pont_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">ponteggi</field>
+            <field name="name">Ponteggio conforme al Pi.M.U.S. e in buono stato</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare tavole di calpestio, parapetti, tavole fermapiede e ancoraggi.</field>
+        </record>
+        <record id="cl_pont_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">ponteggi</field>
+            <field name="name">Trabattelli e scale in buono stato e utilizzati correttamente</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_pont_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">ponteggi</field>
+            <field name="name">Reti di protezione e teli di contenimento installati</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+        <!-- MACCHINE E ATTREZZATURE -->
+        <record id="cl_mac_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">macchine</field>
+            <field name="name">Macchine operative con marcatura CE e libretto di uso</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_mac_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">macchine</field>
+            <field name="name">Verifiche periodiche INAIL delle attrezzature effettuate</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare libretti di omologazione per gru, carrelli elevatori, ecc.</field>
+        </record>
+        <record id="cl_mac_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">macchine</field>
+            <field name="name">Operatori delle macchine in possesso di abilitazione specifica</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_mac_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">macchine</field>
+            <field name="name">Dispositivi di sicurezza delle macchine funzionanti</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="True"/>
+        </record>
+
+        <!-- RIFIUTI E SOSTANZE PERICOLOSE -->
+        <record id="cl_rif_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">rifiuti</field>
+            <field name="name">Area deposito rifiuti organizzata e segnalata</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_rif_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">rifiuti</field>
+            <field name="name">Schede di sicurezza (SDS) delle sostanze pericolose disponibili</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_rif_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">rifiuti</field>
+            <field name="name">Stoccaggio corretto di carburanti e sostanze infiammabili</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+
+        <!-- SEGNALETICA -->
+        <record id="cl_seg_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">segnaletica</field>
+            <field name="name">Segnaletica di sicurezza presente e ben visibile</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_seg_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">segnaletica</field>
+            <field name="name">Segnaletica stradale esterna al cantiere adeguata</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_seg_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">segnaletica</field>
+            <field name="name">Vie di esodo e uscite di emergenza segnalate e libere</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+
+        <!-- PRESENZE E IDONEITA -->
+        <record id="cl_pre_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">presenze</field>
+            <field name="name">Registro presenze giornaliero aggiornato</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_pre_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">presenze</field>
+            <field name="name">Lavoratori in possesso di tessera di riconoscimento</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_pre_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">presenze</field>
+            <field name="name">Idoneita medica dei lavoratori verificata e aggiornata</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_pre_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">presenze</field>
+            <field name="name">Lavoratori stranieri con formazione nella propria lingua</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+        <!-- EMERGENZA E PRIMO SOCCORSO -->
+        <record id="cl_eme_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">emergenza</field>
+            <field name="name">Piano di emergenza ed evacuazione presente e diffuso</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_eme_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">emergenza</field>
+            <field name="name">Cassetta di pronto soccorso completa e accessibile</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="True"/>
+            <field name="note_guida">Verificare contenuto minimo DM 388/2003 e date di scadenza dei presidi.</field>
+        </record>
+        <record id="cl_eme_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">emergenza</field>
+            <field name="name">Estintori presenti, segnalati e verificati periodicamente</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="True"/>
+        </record>
+        <record id="cl_eme_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">emergenza</field>
+            <field name="name">Numeri di emergenza esposti in luoghi visibili</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="True"/>
+        </record>
+
+        <!-- SCAVI E SBANCAMENTI -->
+        <record id="cl_sca_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">scavi</field>
+            <field name="name">Pareti degli scavi con armatura o scarpa adeguata</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="False"/>
+            <field name="note_guida">Per scavi superiori a 1,5m verificare la presenza di armature o gradonatura.</field>
+        </record>
+        <record id="cl_sca_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">scavi</field>
+            <field name="name">Protezione dei bordi degli scavi con parapetti o bauletti</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_sca_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">scavi</field>
+            <field name="name">Presenza di indagini su sottoservizi prima degli scavi</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+        <!-- LAVORI IN QUOTA -->
+        <record id="cl_quo_01" model="sopralluogo.checklist.voce">
+            <field name="categoria">quota</field>
+            <field name="name">Valutazione del rischio di caduta dall'alto effettuata</field>
+            <field name="sequence">10</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_quo_02" model="sopralluogo.checklist.voce">
+            <field name="categoria">quota</field>
+            <field name="name">Sistemi di protezione collettiva installati (parapetti, reti)</field>
+            <field name="sequence">20</field><field name="obbligatoria" eval="False"/>
+        </record>
+        <record id="cl_quo_03" model="sopralluogo.checklist.voce">
+            <field name="categoria">quota</field>
+            <field name="name">Linee vita e punti di ancoraggio conformi alla norma</field>
+            <field name="sequence">30</field><field name="obbligatoria" eval="False"/>
+            <field name="note_guida">Verificare certificazione UNI EN 795 per i dispositivi di ancoraggio.</field>
+        </record>
+        <record id="cl_quo_04" model="sopralluogo.checklist.voce">
+            <field name="categoria">quota</field>
+            <field name="name">Lavoratori formati e abilitati ai lavori in quota</field>
+            <field name="sequence">40</field><field name="obbligatoria" eval="False"/>
+        </record>
+
+    </data>
+</odoo>

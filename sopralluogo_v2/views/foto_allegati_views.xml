@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_foto_allegati_list" model="ir.ui.view">
+        <field name="name">sopralluogo.foto.allegati.list</field>
+        <field name="model">sopralluogo.foto.allegati</field>
+        <field name="arch" type="xml">
+            <list string="Foto e Allegati">
+                <field name="verbale_id" readonly="1"/>
+                <field name="name"/>
+                <field name="localita"/>
+                <field name="data_creazione" readonly="1"/>
+                <field name="nota_esplicativa"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_foto_allegati_form" model="ir.ui.view">
+        <field name="name">sopralluogo.foto.allegati.form</field>
+        <field name="model">sopralluogo.foto.allegati</field>
+        <field name="arch" type="xml">
+            <form string="Foto / Allegato">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="verbale_id" readonly="1"/>
+                            <field name="name"/>
+                            <field name="localita"/>
+                            <field name="data_creazione" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="allegato" widget="image"
+                                   class="spr-foto-preview"/>
+                        </group>
+                    </group>
+                    <group string="Nota Esplicativa">
+                        <field name="nota_esplicativa" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_foto_allegati" model="ir.actions.act_window">
+        <field name="name">Foto e Allegati</field>
+        <field name="res_model">sopralluogo.foto.allegati</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

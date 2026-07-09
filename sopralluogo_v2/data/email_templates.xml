@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="email_template_verbale" model="mail.template">
+        <field name="name">Verbale Sopralluogo - Invio Cliente</field>
+        <field name="model_id" ref="model_sopralluogo_verbale"/>
+        <field name="subject">Verbale Sopralluogo ${object.name} - ${object.cantiere_id.name}</field>
+        <field name="partner_to">${object.partner_id.id}</field>
+        <field name="body_html"><![CDATA[
+<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
+    <div style="background:#1a5276;padding:20px;border-radius:4px 4px 0 0">
+        <h2 style="color:#fff;margin:0">Verbale di Sopralluogo</h2>
+        <p style="color:#aed6f1;margin:4px 0 0">
+            % if object.tipologia_visita_id:
+                ${object.tipologia_visita_id.name}
+            % else:
+                Sopralluogo in Cantiere
+            % endif
+        </p>
+    </div>
+    <div style="background:#f8f9fa;padding:20px;border:1px solid #dee2e6">
+        <p>Gentile ${object.partner_id.name},</p>
+        <p>
+            in allegato il verbale di sopralluogo <strong>${object.name}</strong>
+            del <strong>${object.data_visita.strftime('%d/%m/%Y')}</strong>
+            relativo al cantiere <strong>${object.cantiere_id.name}</strong>.
+        </p>
+        <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:9pt">
+            <tr>
+                <td style="background:#e8f4fd;font-weight:600;padding:6px 10px;width:130px">Riferimento</td>
+                <td style="padding:6px 10px;border-bottom:1px solid #dee2e6">${object.name}</td>
+            </tr>
+            <tr>
+                <td style="background:#e8f4fd;font-weight:600;padding:6px 10px">Cantiere</td>
+                <td style="padding:6px 10px;border-bottom:1px solid #dee2e6">${object.cantiere_id.name}</td>
+            </tr>
+            <tr>
+                <td style="background:#e8f4fd;font-weight:600;padding:6px 10px">Data Visita</td>
+                <td style="padding:6px 10px;border-bottom:1px solid #dee2e6">${object.data_visita.strftime('%d/%m/%Y %H:%M')}</td>
+            </tr>
+            <tr>
+                <td style="background:#e8f4fd;font-weight:600;padding:6px 10px">Tecnico</td>
+                <td style="padding:6px 10px">${object.tecnico_id.name}</td>
+            </tr>
+        </table>
+        <p>Cordiali saluti,<br/><strong>${object.tecnico_id.name}</strong></p>
+    </div>
+    <div style="background:#dee2e6;padding:10px;text-align:center;font-size:8pt;color:#888;border-radius:0 0 4px 4px">
+        Documento generato automaticamente da Odoo Sopralluogo
+    </div>
+</div>
+        ]]></field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+</odoo>

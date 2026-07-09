@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══ CATALOGO CERTIFICAZIONI ══════════════════════════════════════ -->
+    <record id="view_certificazione_catalogo_list" model="ir.ui.view">
+        <field name="name">sopralluogo.certificazione.catalogo.list</field>
+        <field name="model">sopralluogo.certificazione.catalogo</field>
+        <field name="arch" type="xml">
+            <list string="Catalogo Certificazioni" editable="top">
+                <field name="name"/>
+                <field name="tipologia_risorsa"/>
+                <field name="durata_mesi" string="Durata (mesi)"/>
+                <field name="obbligatoria" widget="boolean_toggle"/>
+                <field name="certificazione_count" string="Emissioni"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_certificazione_catalogo_form" model="ir.ui.view">
+        <field name="name">sopralluogo.certificazione.catalogo.form</field>
+        <field name="model">sopralluogo.certificazione.catalogo</field>
+        <field name="arch" type="xml">
+            <form string="Certificazione">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Es. Corso Base Sicurezza..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="tipologia_risorsa" widget="radio"/>
+                            <field name="obbligatoria" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="durata_mesi"
+                                   help="Inserire 0 se la certificazione non ha scadenza"/>
+                            <field name="certificazione_count" string="Emissioni registrate"/>
+                        </group>
+                    </group>
+                    <group string="Note">
+                        <field name="note" nolabel="1" placeholder="Descrizione, riferimenti normativi..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_certificazione_catalogo" model="ir.actions.act_window">
+        <field name="name">Catalogo Certificazioni</field>
+        <field name="res_model">sopralluogo.certificazione.catalogo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aggiungi una tipologia di certificazione</p>
+            <p>Es: Corso Base Sicurezza (60 mesi), Visita Medica (24 mesi), Patente B (120 mesi)</p>
+        </field>
+    </record>
+
+    <!-- ══ VISTA CERTIFICAZIONI STANDALONE ══════════════════════════════ -->
+    <record id="view_certificazione_list" model="ir.ui.view">
+        <field name="name">sopralluogo.certificazione.list</field>
+        <field name="model">sopralluogo.certificazione</field>
+        <field name="arch" type="xml">
+            <list string="Certificazioni"
+                  decoration-danger="stato == 'scaduto'"
+                  decoration-warning="stato == 'in_scadenza'"
+                  decoration-success="stato == 'valido'">
+                <field name="risorsa_id"/>
+                <field name="catalogo_id" string="Certificazione"/>
+                <field name="data_emissione"/>
+                <field name="durata_mesi" string="Durata (mesi)"/>
+                <field name="data_scadenza"/>
+                <field name="giorni_alla_scadenza" string="Giorni alla Scad."/>
+                <field name="stato" widget="badge"
+                       decoration-danger="stato == 'scaduto'"
+                       decoration-warning="stato == 'in_scadenza'"
+                       decoration-success="stato == 'valido'"/>
+                <field name="allegato" widget="binary" string="Cert."/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_certificazione_form" model="ir.ui.view">
+        <field name="name">sopralluogo.certificazione.form</field>
+        <field name="model">sopralluogo.certificazione</field>
+        <field name="arch" type="xml">
+            <form string="Certificazione">
+                <sheet>
+                    <group>
+                        <group string="Dati Certificazione">
+                            <field name="risorsa_id"/>
+                            <field name="catalogo_id" options="{'no_create': False}"/>
+                            <field name="data_emissione"/>
+                            <field name="durata_mesi" string="Durata (mesi)"
+                                   help="0 = nessuna scadenza"/>
+                            <field name="data_scadenza"/>
+                            <field name="giorni_alla_scadenza" readonly="1"/>
+                            <field name="stato" widget="badge" readonly="1"/>
+                        </group>
+                        <group string="Allegato">
+                            <field name="allegato" widget="binary"
+                                   filename="allegato_nome"/>
+                            <field name="allegato_nome" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Note">
+                        <field name="note" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_certificazione_all" model="ir.actions.act_window">
+        <field name="name">Tutte le Certificazioni</field>
+        <field name="res_model">sopralluogo.certificazione</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_critiche': 1}</field>
+    </record>
+
+    <record id="view_certificazione_search" model="ir.ui.view">
+        <field name="name">sopralluogo.certificazione.search</field>
+        <field name="model">sopralluogo.certificazione</field>
+        <field name="arch" type="xml">
+            <search string="Cerca Certificazioni">
+                <field name="risorsa_id"/>
+                <field name="catalogo_id"/>
+                <separator/>
+                <filter string="Scadute" name="filter_scadute"
+                        domain="[('stato','=','scaduto')]"/>
+                <filter string="In Scadenza (30gg)" name="filter_critiche"
+                        domain="[('stato','in',['scaduto','in_scadenza'])]"/>
+                <filter string="Valide" name="filter_valide"
+                        domain="[('stato','=','valido')]"/>
+                <group expand="0" string="Raggruppa per">
+                    <filter name="group_risorsa" string="Risorsa"
+                            context="{'group_by': 'risorsa_id'}"/>
+                    <filter name="group_tipo" string="Tipo Certificazione"
+                            context="{'group_by': 'catalogo_id'}"/>
+                    <filter name="group_stato" string="Stato"
+                            context="{'group_by': 'stato'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+</odoo>

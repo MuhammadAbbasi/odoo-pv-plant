@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="cert_corso_base_sicurezza" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Corso Base Sicurezza (D.Lgs 81/08)</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="True"/>
+            <field name="note">Formazione generale obbligatoria. Durata: 4 ore. Rinnovo ogni 5 anni.</field>
+        </record>
+
+        <record id="cert_corso_specifico_rischio" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Corso Specifico Rischio Alto</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="True"/>
+            <field name="note">Formazione specifica per lavoratori con rischio alto. Durata: 16 ore.</field>
+        </record>
+
+        <record id="cert_visita_medica" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Visita Medica (Idoneita Lavorativa)</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">24</field>
+            <field name="obbligatoria" eval="True"/>
+            <field name="note">Sorveglianza sanitaria obbligatoria. Periodicita definita dal medico competente.</field>
+        </record>
+
+        <record id="cert_primo_soccorso" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Primo Soccorso</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">36</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Corso addetti al primo soccorso aziendale. Rinnovo ogni 3 anni.</field>
+        </record>
+
+        <record id="cert_antincendio" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Antincendio</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">36</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Corso addetti antincendio. Rischio basso/medio/alto. Rinnovo ogni 3 anni.</field>
+        </record>
+
+        <record id="cert_spazi_confinati" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Spazi Confinati (D.P.R. 177/2011)</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Abilitazione lavori in spazi confinati. Obbligatoria per ambienti con atmosfera pericolosa.</field>
+        </record>
+
+        <record id="cert_patente_b" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Patente B</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">120</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Patente di guida categoria B. Rinnovo ogni 10 anni (fino a 50 anni).</field>
+        </record>
+
+        <record id="cert_patente_c" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Patente C / CQC</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Patente categoria C con CQC merci. Rinnovo ogni 5 anni.</field>
+        </record>
+
+        <record id="cert_pes_pav" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Abilitazione Elettrica PES/PAV</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Persona Esperta/Avvertita per lavori elettrici. CEI 11-27.</field>
+        </record>
+
+        <record id="cert_lavori_quota" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Lavori in Quota</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Addestramento specifico per lavori in quota con DPI anticaduta.</field>
+        </record>
+
+        <record id="cert_rspp" model="sopralluogo.certificazione.catalogo">
+            <field name="name">RSPP / ASPP</field>
+            <field name="tipologia_risorsa">persona</field>
+            <field name="durata_mesi">60</field>
+            <field name="obbligatoria" eval="False"/>
+            <field name="note">Responsabile/Addetto Servizio Prevenzione e Protezione. Aggiornamento quinquennale.</field>
+        </record>
+
+        <record id="cert_revisione_mezzo" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Revisione Periodica Mezzo</field>
+            <field name="tipologia_risorsa">mezzo</field>
+            <field name="durata_mesi">24</field>
+            <field name="obbligatoria" eval="True"/>
+            <field name="note">Revisione periodica obbligatoria per autoveicoli e macchinari.</field>
+        </record>
+
+        <record id="cert_collaudo_attrezzatura" model="sopralluogo.certificazione.catalogo">
+            <field name="name">Collaudo / Verifica Periodica Attrezzatura</field>
+            <field name="tipologia_risorsa">mezzo</field>
+            <field name="durata_mesi">12</field>
+            <field name="obbligatoria" eval="True"/>
+            <field name="note">Verifica periodica INAIL per attrezzature di lavoro (gru, carrelli, ecc.).</field>
+        </record>
+
+    </data>
+</odoo>

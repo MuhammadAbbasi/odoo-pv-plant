@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══ CATALOGO VOCI CHECKLIST ═══════════════════════════════════════ -->
+    <record id="view_checklist_voce_list" model="ir.ui.view">
+        <field name="name">sopralluogo.checklist.voce.list</field>
+        <field name="model">sopralluogo.checklist.voce</field>
+        <field name="arch" type="xml">
+            <list string="Voci Checklist CSE" editable="top"
+                  default_order="categoria,sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="categoria"/>
+                <field name="name" string="Controllo"/>
+                <field name="obbligatoria" widget="boolean_toggle"/>
+                <field name="attiva" widget="boolean_toggle"/>
+                <field name="note_guida" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_checklist_voce_form" model="ir.ui.view">
+        <field name="name">sopralluogo.checklist.voce.form</field>
+        <field name="model">sopralluogo.checklist.voce</field>
+        <field name="arch" type="xml">
+            <form string="Voce Checklist">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="categoria"/>
+                            <field name="name" placeholder="Es. PSC presente e aggiornato"/>
+                            <field name="sequence" string="Ordine"/>
+                        </group>
+                        <group>
+                            <field name="obbligatoria" widget="boolean_toggle"/>
+                            <field name="attiva" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="Note Guida per il CSE">
+                        <field name="note_guida" nolabel="1"
+                               placeholder="Suggerimento su cosa verificare..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_checklist_voce" model="ir.actions.act_window">
+        <field name="name">Catalogo Checklist CSE</field>
+        <field name="res_model">sopralluogo.checklist.voce</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aggiungi voci alla checklist CSE</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_tipologia_visita_list" model="ir.ui.view">
+        <field name="name">sopralluogo.tipologia.visita.list</field>
+        <field name="model">sopralluogo.tipologia.visita</field>
+        <field name="arch" type="xml">
+            <list string="Tipologie Visita" editable="top">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_tipologia_visita_form" model="ir.ui.view">
+        <field name="name">sopralluogo.tipologia.visita.form</field>
+        <field name="model">sopralluogo.tipologia.visita</field>
+        <field name="arch" type="xml">
+            <form string="Tipologia Visita">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Es. Visita DL - Direzione Lavori"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_tipologia_visita" model="ir.actions.act_window">
+        <field name="name">Tipologie Visita</field>
+        <field name="res_model">sopralluogo.tipologia.visita</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

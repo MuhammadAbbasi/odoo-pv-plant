@@ -1,0 +1,606 @@
+/* ══════════════════════════════════════════════════════════════
+   SOPRALLUOGO v2 — Stili backend + ottimizzazione tablet
+═══════════════════════════════════════════════════════════════ */
+
+/* ── VARIABILI ────────────────────────────────────────────── */
+:root {
+    --spr-primary: #1a5276;
+    --spr-cse: #7b241c;
+    --spr-dl: #154360;
+    --spr-green: #27ae60;
+    --spr-warning: #f39c12;
+    --spr-danger: #e74c3c;
+}
+
+/* ── RIFERIMENTO VERBALE ──────────────────────────────────── */
+.spr-ref {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--spr-primary);
+    letter-spacing: 0.04em;
+}
+
+/* ── ICONE METEO ─────────────────────────────────────────── */
+.spr-meteo-icon-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.spr-meteo-icon {
+    font-size: 72px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OTTIMIZZAZIONE TABLET (touch-friendly)
+   Si attiva per schermi fino a 1200px (tipici tablet)
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1200px) {
+
+    /* ── BOTTONI PIU GRANDI ───────────────────────────────── */
+    .o_form_view .o_form_buttons_view button,
+    .o_form_view header button,
+    .o_statusbar_buttons button {
+        min-height: 48px !important;
+        min-width: 120px !important;
+        font-size: 1rem !important;
+        padding: 10px 18px !important;
+        margin: 4px !important;
+        border-radius: 8px !important;
+    }
+
+    /* ── BOTTONI NELLA STATUSBAR ─────────────────────────── */
+    .o_statusbar_status button {
+        min-height: 44px !important;
+        font-size: 0.95rem !important;
+        padding: 8px 16px !important;
+    }
+
+    /* ── CAMPI INPUT PIU ALTI ────────────────────────────── */
+    .o_form_view .o_field_widget input,
+    .o_form_view .o_field_widget select,
+    .o_form_view .o_field_widget textarea {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+        padding: 10px 14px !important;
+    }
+
+    /* ── ETICHETTE CAMPI PIU LEGGIBILI ───────────────────── */
+    .o_form_view .o_field_widget label,
+    .o_form_view .o_wrap_label label {
+        font-size: 0.9rem !important;
+        font-weight: 600 !important;
+        margin-bottom: 4px !important;
+    }
+
+    /* ── TABELLE EDITABILI: RIGHE PIU ALTE ───────────────── */
+    .o_list_view .o_data_row td,
+    .o_list_view .o_data_row .o_field_widget {
+        min-height: 52px !important;
+        font-size: 0.95rem !important;
+        padding: 10px 8px !important;
+    }
+
+    /* ── SMART BUTTONS PIU GRANDI ────────────────────────── */
+    .oe_button_box .oe_stat_button {
+        min-height: 60px !important;
+        min-width: 100px !important;
+        padding: 10px !important;
+    }
+
+    /* ── TABS NOTEBOOK PIU GRANDI ────────────────────────── */
+    .o_notebook .nav-link {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+        padding: 12px 18px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* ── FIRMA: AREA AMPIA ───────────────────────────────── */
+    .o_field_signature canvas,
+    .o_signature canvas {
+        min-height: 160px !important;
+        width: 100% !important;
+        border: 2px dashed #adb5bd !important;
+        border-radius: 8px !important;
+        touch-action: none !important;
+    }
+
+    /* ── MANY2ONE DROPDOWN ───────────────────────────────── */
+    .o_field_many2one input {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+    }
+
+    /* ── BOTTONE AGGIUNGI RIGA ───────────────────────────── */
+    .o_list_view .o_field_one2many .o_list_footer .btn,
+    .o_list_view tfoot .o_list_record_add td {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+    }
+
+    /* ── WIDGET BOOLEAN TOGGLE PIU GRANDE ────────────────── */
+    .o_field_boolean_toggle .form-check-input {
+        width: 52px !important;
+        height: 28px !important;
+    }
+
+    /* ── RADIO BUTTONS PIU GRANDI ────────────────────────── */
+    .o_field_radio .o_radio_item label {
+        min-height: 44px !important;
+        padding: 10px 16px !important;
+        font-size: 1rem !important;
+        display: flex !important;
+        align-items: center !important;
+        cursor: pointer !important;
+    }
+
+    /* ── CHATTER: NASCONDI SU TABLET PER SPAZIO ─────────── */
+    .o_form_view .o_chatter {
+        display: none !important;
+    }
+    .o_form_view .o_chatter_toggler {
+        display: block !important;
+    }
+
+    /* ── IMMAGINI FOTO: ANTEPRIMA PIU GRANDE ─────────────── */
+    .o_list_view .o_field_image img {
+        width: 72px !important;
+        height: 72px !important;
+        object-fit: cover !important;
+        border-radius: 6px !important;
+    }
+
+    /* ── PROGRESSBAR PIU VISIBILE ────────────────────────── */
+    .o_progressbar {
+        height: 20px !important;
+        border-radius: 6px !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OTTIMIZZAZIONE SMARTPHONE (max 768px)
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+    /* Layout a colonna singola */
+    .o_form_view .o_group .o_wrap_field {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Header form compatto */
+    .o_form_view .o_form_title {
+        font-size: 1.2rem !important;
+    }
+
+    /* Bottoni a tutta larghezza */
+    .o_form_view header .btn {
+        width: 100% !important;
+        margin: 3px 0 !important;
+    }
+
+    /* Statusbar scrollabile */
+    .o_statusbar_status {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Tabs scrollabili */
+    .o_notebook .nav-tabs {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .o_notebook .nav-link {
+        white-space: nowrap !important;
+    }
+
+    /* Lista: mostra solo colonne essenziali */
+    .o_list_view th:nth-child(n+5),
+    .o_list_view td:nth-child(n+5) {
+        display: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LARGE DISPLAY FORM LAYOUT (>1200px)
+   Chatter is hidden ≤1200px; on wider screens it shows as a
+   sidebar — cap its width so the form sheet keeps its space.
+═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1201px) {
+    .o_form_view .o_form_sheet_bg {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+    .o_form_view .o_form_sheet {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .o_form_view .o_FormRenderer_chatterContainer,
+    .o_form_view .o_chatter_container,
+    .o_form_view .o_mail_chatter {
+        flex: 0 0 380px !important;
+        max-width: 380px !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   STILI REPORT PDF (invariati)
+═══════════════════════════════════════════════════════════════ */
+.spr-page { font-family: Arial, sans-serif; font-size: 10pt; color: #212529; }
+.spr-progress-bar-wrap { background: #e9ecef; border-radius: 4px; height: 14px; width: 100%; overflow: hidden; }
+.spr-progress-bar { background: #27ae60; height: 100%; border-radius: 4px; text-align: center; font-size: 7pt; color: #fff; line-height: 14px; min-width: 18px; }
+.spr-foto-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.spr-foto-card { width: 200px; border: 1px solid #dee2e6; border-radius: 6px; overflow: hidden; page-break-inside: avoid; }
+.spr-foto-img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.spr-foto-caption { padding: 5px 7px; font-size: 8pt; background: #f8f9fa; line-height: 1.4; }
+.spr-row-expired { background-color: #fdecea !important; }
+.spr-badge-expired { display: inline-block; font-size: 7pt; background: #e74c3c; color: #fff; border-radius: 3px; padding: 1px 5px; margin-left: 6px; font-weight: 700; }
+
+/* ══════════════════════════════════════════════════════════════
+   STILI SPECIFICI MODALITA CANTIERE (tablet)
+═══════════════════════════════════════════════════════════════ */
+
+/* Bottoni grandi nella form tablet */
+.spr-btn-tablet {
+    min-height: 52px !important;
+    min-width: 140px !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    padding: 12px 20px !important;
+    border-radius: 10px !important;
+    margin: 4px !important;
+}
+
+/* Header info compatto tablet */
+.spr-tablet-header {
+    background: #f8f9fa !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+}
+
+.spr-tablet-header .o_field_widget input,
+.spr-tablet-header .o_field_widget .o_field_many2one_selection input {
+    min-height: 44px !important;
+    font-size: 1rem !important;
+}
+
+/* Meteo tablet */
+.spr-meteo-tablet .o_field_radio .o_radio_item {
+    display: inline-block !important;
+    margin: 6px !important;
+}
+
+.spr-meteo-tablet .o_field_radio .o_radio_item label {
+    padding: 14px 20px !important;
+    border: 2px solid #dee2e6 !important;
+    border-radius: 10px !important;
+    cursor: pointer !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    transition: all 0.2s !important;
+}
+
+.spr-meteo-tablet .o_field_radio .o_radio_item input:checked + label,
+.spr-meteo-tablet .o_field_radio .o_radio_item label:has(input:checked) {
+    background: var(--spr-primary) !important;
+    color: white !important;
+    border-color: var(--spr-primary) !important;
+}
+
+/* GPS button */
+.spr-gps-btn {
+    min-height: 44px !important;
+    min-width: 80px !important;
+    font-size: 0.9rem !important;
+    padding: 10px 14px !important;
+    border-radius: 8px !important;
+}
+
+/* Firma area grande su tablet */
+.spr-tablet-form .o_field_signature {
+    min-height: 180px !important;
+}
+
+.spr-tablet-form .o_field_signature canvas {
+    min-height: 160px !important;
+    border: 2px dashed #6c757d !important;
+    border-radius: 8px !important;
+    background: #fdfdfd !important;
+}
+
+/* Tabs piu grandi su tablet */
+.spr-tablet-form .o_notebook .nav-link {
+    font-size: 1.1rem !important;
+    padding: 14px 20px !important;
+    font-weight: 600 !important;
+}
+
+/* Lista righe piu alta su tablet */
+.spr-tablet-form .o_list_view .o_data_row td {
+    padding: 14px 10px !important;
+    font-size: 1rem !important;
+}
+
+/* Input numerici su tablet: tastierino numerico */
+.spr-tablet-form input[type="number"],
+.spr-tablet-form .o_field_integer input,
+.spr-tablet-form .o_field_float input {
+    font-size: 1.2rem !important;
+    text-align: center !important;
+    min-height: 52px !important;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OTTIMIZZAZIONE IPHONE / SMARTPHONE (max 480px)
+═══════════════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+
+    /* Barra azioni fissa in fondo - visibile solo su mobile */
+    .spr-mobile-actions {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 9999 !important;
+        background: #fff !important;
+        border-top: 2px solid #dee2e6 !important;
+        padding: 10px 12px !important;
+        display: flex !important;
+        gap: 8px !important;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.15) !important;
+    }
+
+    .spr-mobile-actions .btn {
+        flex: 1 !important;
+        min-height: 52px !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        border-radius: 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 4px !important;
+        padding: 8px 4px !important;
+    }
+
+    .spr-mobile-actions .btn i {
+        font-size: 1.2rem !important;
+    }
+
+    /* Spazio in fondo per non coprire il contenuto */
+    .o_form_view .o_form_sheet {
+        padding-bottom: 90px !important;
+    }
+
+    /* Nascondi bottoni header su mobile - li mettiamo in fondo */
+    .o_form_view header .btn:not(.spr-keep-header) {
+        display: none !important;
+    }
+
+    /* Badge stato ben visibile */
+    .spr-mobile-stato {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 12px;
+    }
+
+    /* Tabs scrollabili su iPhone */
+    .o_notebook .nav-tabs {
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        -webkit-overflow-scrolling: touch !important;
+        scrollbar-width: none !important;
+    }
+    .o_notebook .nav-tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+    .o_notebook .nav-link {
+        white-space: nowrap !important;
+        min-height: 44px !important;
+        font-size: 0.85rem !important;
+        padding: 10px 14px !important;
+    }
+
+    /* Campi input grandi su iPhone */
+    .o_form_view .o_field_widget input,
+    .o_form_view .o_field_widget select {
+        min-height: 48px !important;
+        font-size: 1rem !important;
+        padding: 10px 12px !important;
+    }
+
+    /* Liste: righe piu alte */
+    .o_list_view .o_data_row td {
+        min-height: 52px !important;
+        font-size: 0.9rem !important;
+        padding: 10px 6px !important;
+    }
+
+    /* Header form compatto */
+    .o_form_view .o_form_title {
+        font-size: 1rem !important;
+    }
+
+    /* Firma area grande */
+    .o_field_signature canvas {
+        min-height: 140px !important;
+        width: 100% !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LISTE MOBILE TOUCH-FRIENDLY
+═══════════════════════════════════════════════════════════════ */
+
+/* Righe liste grandi su mobile */
+@media (max-width: 480px) {
+
+    /* Righe alte e ben spaziare */
+    .spr-mobile-list td,
+    .spr-mobile-checklist td {
+        min-height: 60px !important;
+        padding: 12px 8px !important;
+        font-size: 0.95rem !important;
+        vertical-align: middle !important;
+    }
+
+    /* Input nelle celle grandi */
+    .spr-mobile-list .o_field_widget input,
+    .spr-mobile-list .o_field_widget select,
+    .spr-mobile-checklist .o_field_widget input,
+    .spr-mobile-checklist .o_field_widget select {
+        min-height: 52px !important;
+        font-size: 1rem !important;
+        border-radius: 8px !important;
+        padding: 10px 12px !important;
+    }
+
+    /* Dropdown selection grande */
+    .spr-mobile-list .o_field_many2one input,
+    .spr-mobile-checklist .o_field_selection select {
+        min-height: 52px !important;
+        font-size: 1rem !important;
+    }
+
+    /* Bottone aggiungi riga grande */
+    .spr-mobile-list ~ .o_list_footer .btn,
+    .spr-mobile-checklist ~ .o_list_footer .btn,
+    .o_field_one2many .o_list_footer td {
+        min-height: 56px !important;
+        font-size: 1rem !important;
+        font-weight: 700 !important;
+        background: #e8f4fd !important;
+        color: #1a5276 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Riga checklist piu alta */
+    .spr-mobile-checklist td {
+        min-height: 64px !important;
+    }
+
+    /* Selection esito checklist - dropdown ben visibile */
+    .spr-mobile-checklist .o_field_selection {
+        min-width: 120px !important;
+    }
+
+    /* Input percentuale - grande e centrato */
+    .spr-mobile-list .o_field_integer input {
+        font-size: 1.4rem !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        min-height: 56px !important;
+        width: 80px !important;
+        border: 2px solid #1a5276 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Firma - area ampia */
+    .spr-mobile-list .o_field_signature {
+        min-height: 100px !important;
+    }
+    .spr-mobile-list .o_field_signature canvas {
+        min-height: 90px !important;
+        width: 100% !important;
+        border: 2px dashed #adb5bd !important;
+        border-radius: 8px !important;
+    }
+
+    /* Immagine foto grande */
+    .spr-mobile-list .o_field_image img {
+        width: 80px !important;
+        height: 80px !important;
+        object-fit: cover !important;
+        border-radius: 8px !important;
+    }
+
+    /* Pulsante elimina riga grande */
+    .spr-mobile-list .o_list_record_delete,
+    .spr-mobile-checklist .o_list_record_delete {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 1.2rem !important;
+    }
+
+    /* Header colonne nascosto su mobile per piu spazio */
+    .spr-mobile-list thead,
+    .spr-mobile-checklist thead {
+        display: none !important;
+    }
+
+    /* Celle impilate verticalmente su schermi piccolissimi */
+    @media (max-width: 380px) {
+        .spr-mobile-list tr,
+        .spr-mobile-checklist tr {
+            display: flex !important;
+            flex-direction: column !important;
+            border-bottom: 2px solid #dee2e6 !important;
+            padding: 8px 0 !important;
+        }
+        .spr-mobile-list td,
+        .spr-mobile-checklist td {
+            border: none !important;
+            padding: 4px 8px !important;
+        }
+    }
+}
+
+/* ══ CHECKLIST MOBILE - 2 colonne grandi ══════════════════════ */
+@media (max-width: 480px) {
+
+    /* Nascondi categoria nella checklist mobile */
+    .spr-mobile-form .o_field_one2many .o_list_view td:first-child,
+    .spr-mobile-form .o_field_one2many .o_list_view th:first-child {
+        display: none !important;
+    }
+
+    /* Colonna Controllo occupa 60% */
+    .spr-mobile-form .o_field_one2many[name="checklist_ids"] td:nth-child(2) {
+        width: 60% !important;
+        font-size: 0.9rem !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        padding: 12px 8px !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Colonna Esito occupa 40% - dropdown grande */
+    .spr-mobile-form .o_field_one2many[name="checklist_ids"] td:nth-child(3) {
+        width: 40% !important;
+        padding: 8px 4px !important;
+    }
+
+    /* Select esito grande e ben toccabile */
+    .spr-mobile-form .o_field_one2many[name="checklist_ids"] select {
+        min-height: 44px !important;
+        font-size: 0.9rem !important;
+        width: 100% !important;
+        border-radius: 6px !important;
+        border: 1px solid #ced4da !important;
+        padding: 6px 4px !important;
+    }
+
+    /* Righe checklist alte */
+    .spr-mobile-form .o_field_one2many[name="checklist_ids"] tr {
+        min-height: 52px !important;
+    }
+
+    /* Testo non troncato nelle celle checklist */
+    .spr-mobile-form .o_field_one2many[name="checklist_ids"] .o_field_char {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+    }
+}

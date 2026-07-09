@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ══ FORM VERBALE OTTIMIZZATO TABLET ══════════════════════════════ -->
+    <record id="view_sopralluogo_verbale_form_tablet" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.form.tablet</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="priority">20</field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+        <field name="arch" type="xml">
+            <form string="Verbale Sopralluogo" class="spr-tablet-form">
+                <header>
+                    <button name="action_conferma" string="✓ Conferma"
+                            type="object" class="btn-primary spr-btn-tablet"
+                            invisible="state != 'bozza'"/>
+                    <button name="action_invia_cliente" string="✉ Invia Cliente"
+                            type="object" class="btn-success spr-btn-tablet"
+                            invisible="state != 'confermato'"/>
+                    <button name="action_stampa_verbale" string="⎙ Stampa"
+                            type="object" class="btn-secondary spr-btn-tablet"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="bozza,confermato,inviato"/>
+                </header>
+                <sheet>
+                    <!-- INFO RAPIDE IN ALTO -->
+                    <div class="spr-tablet-header alert alert-light border mb-3">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Riferimento</small>
+                                <strong><field name="name" readonly="1" nolabel="1"/></strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Data Visita</small>
+                                <field name="data_visita" required="1" nolabel="1"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Cantiere</small>
+                                <field name="cantiere_id" required="1" nolabel="1"
+                                       domain="[('is_active','=',True)]"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Progetto</small>
+                                <field name="project_id" nolabel="1"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Tecnico</small>
+                                <field name="tecnico_id" required="1" nolabel="1"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Tipologia</small>
+                                <field name="tipologia_visita_id" nolabel="1"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Progetto</small>
+                                <field name="project_id" nolabel="1"/>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Cliente</small>
+                                <field name="partner_id" nolabel="1"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <notebook>
+
+                        <!-- TAB FOTO con pulsante GPS integrato -->
+                        <page string="📷 Foto" name="allegati">
+                            <field name="foto_ids" widget="one2many">
+                                <list editable="bottom">
+                                    <field name="allegato" widget="image"
+                                           options="{'size': [80, 80]}"
+                                           string="Foto"/>
+                                    <field name="name" string="Nome"/>
+                                    <field name="gps_lat" string="Lat."
+                                           options="{'type': 'number'}"/>
+                                    <field name="gps_lon" string="Lon."
+                                           options="{'type': 'number'}"/>
+                                    <field name="nota_esplicativa" string="Nota"/>
+                                </list>
+                            </field>
+                            <div class="alert alert-info mt-2">
+                                <i class="fa fa-info-circle me-1"/>
+                                Carica una foto: le coordinate GPS vengono estratte automaticamente dai metadati EXIF se disponibili.
+                            </div>
+                        </page>
+
+                        <!-- TAB ATTIVITA con input numerico touch-friendly -->
+                        <page string="🏗️ Attività" name="attivita">
+                            <field name="attivita_line_ids" widget="one2many">
+                                <list editable="bottom">
+                                    <field name="attivita_id"
+                                           options="{'no_create_edit': False}"
+                                           required="1" string="Attivita"/>
+                                    <field name="stato_avanzamento"
+                                           string="%" widget="integer"
+                                           options="{'type': 'number', 'inputmode': 'numeric'}"/>
+                                    <field name="aziende_coinvolte_id" string="Azienda"/>
+                                    <field name="note" string="Note"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB RISORSE con firma touch-friendly -->
+                        <page string="👷 Risorse" name="risorse">
+                            <field name="risorsa_line_ids" widget="one2many">
+                                <list editable="bottom"
+                                      decoration-danger="is_scaduto">
+                                    <field name="risorsa_id"
+                                           domain="[('cantiere_ids','in',[parent.cantiere_id])]"
+                                           required="1" string="Risorsa"/>
+                                    <field name="tipologia_risorsa" readonly="1"
+                                           string="Tipo"/>
+                                    <field name="ruolo" string="Ruolo"/>
+                                    <field name="firma" widget="signature"
+                                           string="Firma"/>
+                                    <field name="data_ora_firma" readonly="1"
+                                           string="Ora Firma"/>
+                                    <field name="is_scaduto" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Checklist CSE" name="checklist">
+                            <div class="mb-3">
+                                <button name="action_genera_checklist_cse" string="Genera Checklist" type="object" class="btn-primary" icon="fa-magic" invisible="checklist_ids != []"/>
+                                <button name="action_genera_checklist_cse" string="Aggiungi voci mancanti" type="object" class="btn-outline-primary" icon="fa-plus" invisible="checklist_ids == []"/>
+                            </div>
+                            <div class="d-flex gap-2 mb-3" invisible="checklist_totale == 0">
+                                <span class="badge text-bg-success"><field name="checklist_conformi" readonly="1" nolabel="1"/> OK</span>
+                                <span class="badge text-bg-danger"><field name="checklist_non_conformi" readonly="1" nolabel="1"/> KO</span>
+                                <span class="badge text-bg-secondary"><field name="checklist_percentuale" readonly="1" nolabel="1"/>%</span>
+                            </div>
+                            <field name="checklist_ids" widget="one2many">
+                                <list editable="bottom" decoration-success="esito == 'conforme'" decoration-danger="esito == 'non_conforme'" decoration-muted="esito == 'non_applicabile'" decoration-warning="esito == 'da_verificare'">
+                                    <field name="name" readonly="1" string="Controllo"/>
+                                    <field name="esito" decoration-success="esito == 'conforme'" decoration-danger="esito == 'non_conforme'" decoration-muted="esito == 'non_applicabile'" decoration-warning="esito == 'da_verificare'"/>
+                                    <field name="note" string="Note"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Meteo" name="meteo">
+                            <group>
+                                <group>
+                                    <field name="temperatura"
+                                           string="Temperatura (C)"/>
+                                    <field name="vento"
+                                           string="Vento (km/h)"/>
+                                    <field name="condizioni_generali"
+                                           widget="radio"/>
+                                </group>
+                                <group>
+                                    <div class="spr-meteo-icon-box">
+                                        <span invisible="condizioni_generali != 'sereno'"
+                                              class="spr-meteo-icon">&#9728;</span>
+                                        <span invisible="condizioni_generali != 'pioggia'"
+                                              class="spr-meteo-icon">&#9928;</span>
+                                        <span invisible="condizioni_generali != 'neve'"
+                                              class="spr-meteo-icon">&#10052;</span>
+                                        <span invisible="condizioni_generali != 'nebbia'"
+                                              class="spr-meteo-icon">&#127787;</span>
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ LISTA VERBALI OTTIMIZZATA TABLET ══════════════════════════════ -->
+    <record id="view_sopralluogo_verbale_list_tablet" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.list.tablet</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <list string="Verbali"
+                  decoration-muted="state == 'bozza'"
+                  decoration-info="state == 'confermato'"
+                  decoration-success="state == 'inviato'">
+                <field name="name" string="Rif."/>
+                <field name="data_visita" string="Data"/>
+                <field name="cantiere_id" string="Cantiere"/>
+                <field name="tipologia_visita_id" string="Tipo"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ══ ACTION MODALITA CANTIERE ══════════════════════════════════════ -->
+    <record id="action_sopralluogo_cantiere_mobile" model="ir.actions.act_window">
+        <field name="name">Nuovo Verbale</field>
+        <field name="res_model">sopralluogo.verbale</field>
+        <field name="view_mode">form,list</field>
+        <field name="view_ids" eval="[(5,0,0),
+            (0,0,{'view_mode':'form','view_id':ref('view_sopralluogo_verbale_form_tablet')}),
+            (0,0,{'view_mode':'list','view_id':ref('view_sopralluogo_verbale_list_tablet')})]"/>
+        <field name="context">{'default_state': 'bozza'}</field>
+    </record>
+
+
+
+
+    <!-- ══ VISTA MOBILE (iPhone) ════════════════════════════════════════ -->
+    <record id="view_sopralluogo_verbale_form_mobile" model="ir.ui.view">
+        <field name="name">sopralluogo.verbale.form.mobile</field>
+        <field name="model">sopralluogo.verbale</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form string="Verbale" class="spr-mobile-form">
+                <sheet>
+
+                    <!-- STATO badge -->
+                    <div class="text-center mb-3">
+                        <span invisible="state != 'bozza'" class="badge text-bg-secondary fs-6 px-3 py-2">Bozza</span>
+                        <span invisible="state != 'confermato'" class="badge text-bg-primary fs-6 px-3 py-2">Confermato</span>
+                        <span invisible="state != 'inviato'" class="badge text-bg-success fs-6 px-3 py-2">Inviato</span>
+                    </div>
+
+                    <!-- DATI PRINCIPALI -->
+                    <group string="Dati Verbale">
+                        <field name="name" readonly="1"/>
+                        <field name="data_visita" required="1"/>
+                        <field name="cantiere_id" required="1" domain="[('is_active','=',True)]"/>
+                        <field name="tecnico_id" required="1"/>
+                        <field name="tipologia_visita_id"/>
+                        <field name="project_id"/>
+                        <field name="partner_id"/>
+                    </group>
+
+                    <notebook>
+
+                        <!-- TAB FOTO -->
+                        <page string="Foto" name="allegati">
+                            <field name="foto_ids" widget="one2many" mode="list">
+                                <list editable="bottom">
+                                    <field name="allegato" widget="image"
+                                           options="{'size': [64,64]}" string="Foto"/>
+                                    <field name="name" string="Nome"/>
+                                    <field name="nota_esplicativa" string="Nota" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB ATTIVITA con bottone popup -->
+                        <page string="Attivita" name="attivita">
+                            <button name="action_apri_wizard_attivita"
+                                    type="object"
+                                    string="+ Aggiungi Attivita"
+                                    class="btn-primary w-100 mb-3"
+                                    icon="fa-plus"/>
+                            <field name="attivita_line_ids" widget="one2many"
+                                   mode="list" readonly="1">
+                                <list decoration-warning="stato_avanzamento &lt; 50"
+                                      decoration-success="stato_avanzamento == 100"
+                                      delete="true">
+                                    <field name="attivita_id" string="Attivita" readonly="1"/>
+                                    <field name="stato_avanzamento" string="%" readonly="1"/>
+                                    <field name="note" string="Note" readonly="1" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB RISORSE con bottone popup -->
+                        <page string="Risorse" name="risorse">
+                            <button name="action_apri_wizard_risorsa"
+                                    type="object"
+                                    string="+ Aggiungi Risorsa"
+                                    class="btn-primary w-100 mb-3"
+                                    icon="fa-plus"/>
+                            <field name="risorsa_line_ids" widget="one2many"
+                                   mode="list" readonly="1">
+                                <list decoration-danger="is_scaduto"
+                                      delete="true">
+                                    <field name="risorsa_id" string="Risorsa" readonly="1"/>
+                                    <field name="ruolo" string="Ruolo" readonly="1" optional="show"/>
+                                    <field name="firma" widget="image"
+                                           options="{'size': [50,30]}"
+                                           string="Firma" readonly="1"/>
+                                    <field name="is_scaduto" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB CHECKLIST -->
+                        <page string="Checklist" name="checklist">
+                            <button name="action_genera_checklist_cse"
+                                    string="Genera Checklist"
+                                    type="object"
+                                    class="btn-primary w-100 mb-3"
+                                    icon="fa-magic"
+                                    invisible="checklist_ids != []"/>
+                            <div class="d-flex gap-2 mb-3 justify-content-center"
+                                 invisible="checklist_totale == 0">
+                                <span class="badge text-bg-success fs-6">
+                                    <field name="checklist_conformi" readonly="1" nolabel="1"/> OK
+                                </span>
+                                <span class="badge text-bg-danger fs-6">
+                                    <field name="checklist_non_conformi" readonly="1" nolabel="1"/> KO
+                                </span>
+                                <span class="badge text-bg-secondary fs-6">
+                                    <field name="checklist_percentuale" readonly="1" nolabel="1"/>%
+                                </span>
+                            </div>
+                            <field name="checklist_ids" widget="one2many">
+                                <list decoration-success="esito == 'conforme'"
+                                      decoration-danger="esito == 'non_conforme'"
+                                      decoration-warning="esito == 'da_verificare'">
+                                    <field name="voce_id" column_invisible="1"/>
+                                    <field name="categoria" column_invisible="1"/>
+                                    <field name="name" string="Controllo"/>
+                                    <field name="esito" string="Esito"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB METEO -->
+                        <page string="Meteo" name="meteo">
+                            <group>
+                                <field name="temperatura" string="Temp. (C)"/>
+                                <field name="vento" string="Vento km/h"/>
+                                <field name="condizioni_generali" widget="radio"/>
+                            </group>
+                        </page>
+
+                    </notebook>
+
+                    <!-- BARRA AZIONI FISSA IN FONDO -->
+                    <div class="spr-mobile-actions">
+                        <button name="action_conferma" type="object"
+                                class="btn btn-primary"
+                                invisible="state != 'bozza'">
+                            <i class="fa fa-check"/> Conferma
+                        </button>
+                        <button name="action_invia_cliente" type="object"
+                                class="btn btn-success"
+                                invisible="state != 'confermato'">
+                            <i class="fa fa-envelope"/> Invia
+                        </button>
+                        <button name="action_stampa_verbale" type="object"
+                                class="btn btn-secondary">
+                            <i class="fa fa-print"/> Stampa
+                        </button>
+                        <button name="action_riporta_bozza" type="object"
+                                class="btn btn-outline-secondary"
+                                invisible="state == 'bozza'"
+                                confirm="Riportare in bozza?">
+                            <i class="fa fa-undo"/> Bozza
+                        </button>
+                    </div>
+
+                    <!-- campi tecnici -->
+                    <field name="state" invisible="1"/>
+                    <field name="checklist_totale" invisible="1"/>
+                    <field name="checklist_conformi" invisible="1"/>
+                    <field name="checklist_non_conformi" invisible="1"/>
+                    <field name="checklist_percentuale" invisible="1"/>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ══ ACTION MODALITA MOBILE ═══════════════════════════════════════ -->
+    <record id="action_sopralluogo_mobile" model="ir.actions.act_window">
+        <field name="name">Verbali (Mobile)</field>
+        <field name="res_model">sopralluogo.verbale</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5,0,0),
+            (0,0,{'view_mode':'form','view_id':ref('view_sopralluogo_verbale_form_mobile')}),
+            (0,0,{'view_mode':'list','view_id':ref('view_sopralluogo_verbale_list_tablet')})]"/>
+    </record>
+
+</odoo>

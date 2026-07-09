@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sopralluogo_attivita_form" model="ir.ui.view">
+        <field name="name">sopralluogo.attivita.form</field>
+        <field name="model">sopralluogo.attivita</field>
+        <field name="arch" type="xml">
+            <form string="Attività">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_registro_attivita"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="registro_attivita_count" widget="statinfo"
+                                   string="Registro Attività"/>
+                        </button>
+                    </div>
+                    <group>
+                        <field name="name" placeholder="Nome attività..."/>
+                    </group>
+                    <notebook>
+                        <page string="Utilizzato in" name="utilizzato_in">
+                            <field name="cantiere_ids" widget="one2many">
+                                <list>
+                                    <field name="cantiere_id"/>
+                                    <field name="data_inizio_prevista"/>
+                                    <field name="data_fine_prevista"/>
+                                    <field name="stato_avanzamento" widget="progressbar"/>
+                                    <field name="aziende_coinvolte_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sopralluogo_attivita_list" model="ir.ui.view">
+        <field name="name">sopralluogo.attivita.list</field>
+        <field name="model">sopralluogo.attivita</field>
+        <field name="arch" type="xml">
+            <list string="Attività">
+                <field name="name"/>
+                <field name="registro_attivita_count" string="Registrazioni"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sopralluogo_attivita" model="ir.actions.act_window">
+        <field name="name">Attività</field>
+        <field name="res_model">sopralluogo.attivita</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
