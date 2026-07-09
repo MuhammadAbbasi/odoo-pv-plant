@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FORM MOBILE — ottimizzato per tecnico su tablet/smartphone
+         Sezioni grandi, testo grande, niente colonne multiple
+    ════════════════════════════════════════════════════════════ -->
+    <record id="view_fv_intervento_form_mobile" model="ir.ui.view">
+        <field name="name">fv.intervento.form.mobile</field>
+        <field name="model">fv.intervento</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_avvia" type="object"
+                            string="▶  INIZIA INTERVENTO"
+                            invisible="state != 'bozza'"
+                            class="btn-primary fv-mobile-btn-xl"/>
+                    <button name="action_completa" type="object"
+                            string="✔  COMPLETO — CHIUDI"
+                            invisible="state != 'in_corso'"
+                            class="btn-success fv-mobile-btn-xl"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="bozza,in_corso,completato"/>
+                </header>
+                <sheet class="fv-mobile-sheet">
+
+                    <!-- INTESTAZIONE IMPIANTO -->
+                    <div class="fv-mobile-header">
+                        <div class="fv-mobile-ref"><field name="name" readonly="1"/></div>
+                        <field name="impianto_id" options="{'no_create': True}"
+                               class="fv-mobile-impianto"
+                               placeholder="Seleziona impianto..."/>
+                        <field name="tipo_intervento" class="fv-mobile-tipo"
+                               placeholder="Tipo intervento..."/>
+                    </div>
+
+                    <!-- BLOCCO TEMPI -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">⏱ Tempi</div>
+                        <div class="fv-mobile-row">
+                            <div class="fv-mobile-field-wrap">
+                                <label for="ora_arrivo" class="fv-mobile-label">Arrivo</label>
+                                <field name="ora_arrivo" class="fv-mobile-input"/>
+                            </div>
+                            <div class="fv-mobile-field-wrap">
+                                <label for="ora_partenza" class="fv-mobile-label">Partenza</label>
+                                <field name="ora_partenza" class="fv-mobile-input"/>
+                            </div>
+                        </div>
+                        <div class="fv-mobile-ore">
+                            Ore totali: <strong><field name="ore_intervento" widget="float_time" readonly="1"/></strong>
+                        </div>
+                    </div>
+
+                    <!-- BLOCCO DESCRIZIONE -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">📋 Lavori Eseguiti</div>
+                        <field name="descrizione_lavori" nolabel="1"
+                               class="fv-mobile-textarea"
+                               placeholder="Descrivi le operazioni svolte sul campo..."/>
+                    </div>
+
+                    <!-- BLOCCO GUASTO -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">⚠️ Guasto / Anomalia</div>
+                        <field name="causa_guasto" nolabel="1"
+                               class="fv-mobile-textarea"
+                               placeholder="Causa del guasto o problema riscontrato..."/>
+                        <div class="fv-mobile-section-title mt-2">✅ Soluzione</div>
+                        <field name="soluzione_adottata" nolabel="1"
+                               class="fv-mobile-textarea"
+                               placeholder="Come è stato risolto..."/>
+                    </div>
+
+                    <!-- BLOCCO MATERIALI -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">🔩 Materiali Usati</div>
+                        <field name="riga_materiale_ids" nolabel="1">
+                            <list editable="bottom" class="fv-mobile-table">
+                                <field name="codice" placeholder="Codice"/>
+                                <field name="descrizione" placeholder="Descrizione"/>
+                                <field name="quantita"/>
+                                <field name="unita_misura"/>
+                                <field name="provenienza"/>
+                            </list>
+                        </field>
+                    </div>
+
+                    <!-- BLOCCO FOTO -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">📸 Foto</div>
+                        <field name="foto_ids" widget="many2many_binary" nolabel="1"
+                               class="fv-mobile-foto"/>
+                    </div>
+
+                    <!-- BLOCCO NOTE UFFICIO -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">📝 Note per l'Ufficio</div>
+                        <field name="lavori_residui" nolabel="1"
+                               class="fv-mobile-textarea"
+                               placeholder="Lavori residui, materiali da ordinare, note..."/>
+                    </div>
+
+                    <!-- VEICOLO e KM -->
+                    <div class="fv-mobile-section">
+                        <div class="fv-mobile-section-title">🚐 Mezzo</div>
+                        <div class="fv-mobile-row">
+                            <div class="fv-mobile-field-wrap">
+                                <label for="veicolo_id" class="fv-mobile-label">Veicolo</label>
+                                <field name="veicolo_id" class="fv-mobile-input"/>
+                            </div>
+                            <div class="fv-mobile-field-wrap">
+                                <label for="km_percorsi" class="fv-mobile-label">Km</label>
+                                <field name="km_percorsi" class="fv-mobile-input"/>
+                            </div>
+                        </div>
+                    </div>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- LIST MOBILE — essenziale, solo le info critiche -->
+    <record id="view_fv_intervento_list_mobile" model="ir.ui.view">
+        <field name="name">fv.intervento.list.mobile</field>
+        <field name="model">fv.intervento</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'in_corso'"
+                  decoration-success="state == 'completato'">
+                <field name="name"/>
+                <field name="impianto_id"/>
+                <field name="tipo_intervento"/>
+                <field name="data_intervento"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ACTION MOBILE -->
+    <record id="action_fv_mobile" model="ir.actions.act_window">
+        <field name="name">Campo — I Miei Interventi</field>
+        <field name="res_model">fv.intervento</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('tecnico_id','=',uid)]</field>
+        <field name="context">{'search_default_in_corso': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_fv_intervento_list_mobile')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_fv_intervento_form_mobile')}),
+        ]"/>
+    </record>
+
+</odoo>

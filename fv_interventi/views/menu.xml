@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ROOT MENU -->
+    <menuitem id="menu_fv_root"
+              name="Interventi FV"
+              sequence="45"
+              web_icon="fv_interventi,static/description/icon.png"/>
+
+    <!-- INTERVENTI -->
+    <menuitem id="menu_fv_interventi"
+              name="Interventi"
+              parent="menu_fv_root"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_kanban"
+              name="🗂 Bacheca"
+              parent="menu_fv_interventi"
+              action="action_fv_intervento_kanban"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_lista"
+              name="📋 Tutti gli Interventi"
+              parent="menu_fv_interventi"
+              action="action_fv_intervento_list"
+              sequence="20"/>
+
+    <menuitem id="menu_fv_da_approvare"
+              name="⏳ Da Approvare"
+              parent="menu_fv_interventi"
+              action="action_fv_intervento_da_approvare"
+              sequence="30"/>
+
+    <!-- CAMPO MOBILE -->
+    <menuitem id="menu_fv_mobile"
+              name="📱 Campo (Mobile)"
+              parent="menu_fv_root"
+              action="action_fv_mobile"
+              sequence="20"/>
+
+    <!-- ANAGRAFICA -->
+    <menuitem id="menu_fv_config"
+              name="Configurazione"
+              parent="menu_fv_root"
+              sequence="90"/>
+
+    <menuitem id="menu_fv_impianti"
+              name="🏭 Impianti"
+              parent="menu_fv_config"
+              action="action_fv_impianto"
+              sequence="10"/>
+
+    <menuitem id="menu_fv_materiali"
+              name="🔩 Materiali Utilizzati"
+              parent="menu_fv_config"
+              action="action_fv_materiali"
+              sequence="20"/>
+
+</odoo>

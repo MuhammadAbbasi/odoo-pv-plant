@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fv_riga_materiale_list" model="ir.ui.view">
+        <field name="name">fv.riga.materiale.list</field>
+        <field name="model">fv.riga.materiale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="intervento_id"/>
+                <field name="codice"/>
+                <field name="descrizione"/>
+                <field name="quantita"/>
+                <field name="unita_misura"/>
+                <field name="provenienza"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_fv_materiali" model="ir.actions.act_window">
+        <field name="name">Materiali Utilizzati</field>
+        <field name="res_model">fv.riga.materiale</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fv_impianto_user,fv.impianto user,model_fv_impianto,base.group_user,1,1,1,0
+access_fv_impianto_manager,fv.impianto manager,model_fv_impianto,base.group_system,1,1,1,1
+access_fv_intervento_user,fv.intervento user,model_fv_intervento,base.group_user,1,1,1,0
+access_fv_intervento_manager,fv.intervento manager,model_fv_intervento,base.group_system,1,1,1,1
+access_fv_riga_materiale_user,fv.riga.materiale user,model_fv_riga_materiale,base.group_user,1,1,1,0
+access_fv_riga_materiale_manager,fv.riga.materiale manager,model_fv_riga_materiale,base.group_system,1,1,1,1

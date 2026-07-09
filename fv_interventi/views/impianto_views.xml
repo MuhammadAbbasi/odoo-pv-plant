@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_fv_impianto_form" model="ir.ui.view">
+        <field name="name">fv.impianto.form</field>
+        <field name="model">fv.impianto</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_interventi" type="object"
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="interventi_count" widget="statinfo" string="Interventi"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nome impianto..."/></h1>
+                    </div>
+                    <group>
+                        <group string="Cliente">
+                            <field name="partner_id"/>
+                            <field name="indirizzo"/>
+                            <field name="comune"/>
+                            <field name="provincia"/>
+                        </group>
+                        <group string="Dati Tecnici">
+                            <field name="potenza_kwp"/>
+                            <field name="numero_moduli"/>
+                            <field name="numero_inverter"/>
+                            <field name="numero_stringhe"/>
+                            <field name="data_installazione"/>
+                        </group>
+                    </group>
+                    <group string="Note Tecniche">
+                        <field name="note" nolabel="1" placeholder="Note, configurazione, accessi..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_fv_impianto_list" model="ir.ui.view">
+        <field name="name">fv.impianto.list</field>
+        <field name="model">fv.impianto</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="comune"/>
+                <field name="potenza_kwp"/>
+                <field name="numero_inverter"/>
+                <field name="interventi_count" string="Interventi"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_fv_impianto" model="ir.actions.act_window">
+        <field name="name">Impianti</field>
+        <field name="res_model">fv.impianto</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

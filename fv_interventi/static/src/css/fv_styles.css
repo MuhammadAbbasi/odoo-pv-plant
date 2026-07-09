@@ -1,0 +1,168 @@
+/* ═══════════════════════════════════════════════════════
+   FV INTERVENTI — Stili Desktop + Mobile
+   A176LAB S.r.l.
+════════════════════════════════════════════════════════ */
+
+/* ── KANBAN CARD ─────────────────────────────────────── */
+.fv-kanban-card {
+    padding: 4px 2px;
+    min-height: 90px;
+}
+.fv-kanban-card hr {
+    border-color: #e5e5e5;
+}
+
+/* ── MOBILE SHEET ────────────────────────────────────── */
+.fv-mobile-sheet {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+
+/* Header impianto mobile */
+.fv-mobile-header {
+    background: linear-gradient(135deg, #1a7abf, #0d5c9a);
+    color: white;
+    padding: 16px;
+    border-radius: 0;
+    margin-bottom: 0;
+}
+.fv-mobile-ref {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+    font-family: monospace;
+}
+.fv-mobile-impianto .o_field_widget {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: white !important;
+}
+.fv-mobile-tipo .o_field_widget {
+    font-size: 14px !important;
+    color: rgba(255,255,255,0.85) !important;
+    margin-top: 4px;
+}
+
+/* Bottone XL mobile */
+.fv-mobile-btn-xl {
+    font-size: 16px !important;
+    padding: 12px 24px !important;
+    width: 100%;
+    border-radius: 0 !important;
+    letter-spacing: 0.5px;
+}
+
+/* Sezioni mobile */
+.fv-mobile-section {
+    background: white;
+    border-bottom: 1px solid #e8e8e8;
+    padding: 14px 16px;
+}
+.fv-mobile-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a7abf;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+.fv-mobile-section .mt-2 {
+    margin-top: 14px !important;
+}
+
+/* Row a due colonne mobile */
+.fv-mobile-row {
+    display: flex;
+    gap: 12px;
+}
+.fv-mobile-field-wrap {
+    flex: 1;
+}
+.fv-mobile-label {
+    font-size: 11px;
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+}
+.fv-mobile-input .o_field_widget input,
+.fv-mobile-input .o_field_widget select {
+    font-size: 16px !important;
+    padding: 10px !important;
+    border-radius: 6px !important;
+    width: 100%;
+}
+.fv-mobile-ore {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #555;
+}
+.fv-mobile-ore strong {
+    color: #1a7abf;
+    font-size: 18px;
+}
+
+/* Textarea mobile */
+.fv-mobile-textarea .o_field_widget textarea {
+    font-size: 15px !important;
+    min-height: 80px !important;
+    padding: 10px !important;
+    border-radius: 6px !important;
+    width: 100%;
+    resize: vertical;
+}
+
+/* Tabella materiali mobile */
+.fv-mobile-table .o_data_row td {
+    padding: 8px 6px !important;
+    font-size: 14px !important;
+}
+
+/* Foto mobile */
+.fv-mobile-foto .o_field_widget {
+    width: 100%;
+}
+
+/* ── STATUS BAR COLORATA ────────────────────────────── */
+.o_statusbar_status button[data-value="approvato"] {
+    color: #28a745 !important;
+    font-weight: 700;
+}
+.o_statusbar_status button[data-value="in_corso"] {
+    color: #007bff !important;
+    font-weight: 700;
+}
+
+/* ── RESPONSIVE: su schermi piccoli nascondi sidebar ── */
+@media (max-width: 768px) {
+    .fv-mobile-sheet .o_group {
+        display: block !important;
+    }
+    .fv-mobile-sheet .o_group > .o_wrap_field {
+        width: 100% !important;
+        flex: none !important;
+    }
+}
+
+/* ── LARGE DISPLAY FORM LAYOUT ──────────────────────────────────
+   On wide/fullscreen monitors (≥992px) form and chatter render
+   side-by-side. Without explicit constraints the chatter can
+   expand and collapse the form content area entirely.
+────────────────────────────────────────────────────────────────── */
+@media (min-width: 992px) {
+    .o_form_view .o_form_sheet_bg {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+    .o_form_view .o_form_sheet {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .o_form_view .o_FormRenderer_chatterContainer,
+    .o_form_view .o_chatter_container,
+    .o_form_view .o_mail_chatter {
+        flex: 0 0 380px !important;
+        max-width: 380px !important;
+    }
+}

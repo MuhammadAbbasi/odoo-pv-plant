@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="report_settimanale_action" model="ir.actions.report">
+        <field name="name">Report Settimanale / Mensile Impianto</field>
+        <field name="model">fv.intervento</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fv_interventi.report_settimanale_template</field>
+        <field name="report_file">fv_interventi.report_settimanale_template</field>
+        <field name="binding_model_id" ref="fv_interventi.model_fv_intervento"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+
+    <template id="report_settimanale_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+
+                    <!-- INTESTAZIONE -->
+                    <div style="border-bottom:3px solid #1a7abf; padding-bottom:12px; margin-bottom:20px;">
+                        <h2 style="color:#1a7abf; margin:0;">REPORT INTERVENTI</h2>
+                        <div style="color:#555; margin-top:4px; font-size:13px;">
+                            <t t-esc="len(docs)"/> interventi selezionati —
+                            generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                        </div>
+                    </div>
+
+                    <!-- RIEPILOGO -->
+                    <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+                        <tr>
+                            <td style="width:25%; background:#f0f7ff; padding:12px; text-align:center; border:1px solid #dde;">
+                                <div style="font-size:28px; font-weight:bold; color:#1a7abf;">
+                                    <t t-esc="len(docs)"/>
+                                </div>
+                                <div style="font-size:11px; color:#555;">Interventi</div>
+                            </td>
+                            <td style="width:25%; background:#f0fff0; padding:12px; text-align:center; border:1px solid #dde;">
+                                <div style="font-size:28px; font-weight:bold; color:#28a745;">
+                                    <t t-esc="'%.1f' % sum(d.ore_intervento for d in docs)"/>
+                                </div>
+                                <div style="font-size:11px; color:#555;">Ore Totali</div>
+                            </td>
+                            <td style="width:25%; background:#fff8f0; padding:12px; text-align:center; border:1px solid #dde;">
+                                <div style="font-size:28px; font-weight:bold; color:#fd7e14;">
+                                    <t t-esc="sum(len(d.riga_materiale_ids) for d in docs)"/>
+                                </div>
+                                <div style="font-size:11px; color:#555;">Righe Materiali</div>
+                            </td>
+                            <td style="width:25%; background:#f8f0ff; padding:12px; text-align:center; border:1px solid #dde;">
+                                <div style="font-size:28px; font-weight:bold; color:#6f42c1;">
+                                    <t t-esc="sum(d.foto_count for d in docs)"/>
+                                </div>
+                                <div style="font-size:11px; color:#555;">Foto</div>
+                            </td>
+                        </tr>
+                    </table>
+
+                    <!-- TABELLA INTERVENTI -->
+                    <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:20px;">
+                        <thead>
+                            <tr style="background:#1a7abf; color:white;">
+                                <th style="padding:8px; text-align:left;">Rif.</th>
+                                <th style="padding:8px; text-align:left;">Data</th>
+                                <th style="padding:8px; text-align:left;">Impianto</th>
+                                <th style="padding:8px; text-align:left;">Tipo</th>
+                                <th style="padding:8px; text-align:left;">Tecnico</th>
+                                <th style="padding:8px; text-align:center;">Ore</th>
+                                <th style="padding:8px; text-align:center;">Mat.</th>
+                                <th style="padding:8px; text-align:left;">Stato</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs" t-as="doc">
+                                <tr t-attf-style="border-bottom:1px solid #eee; background:#{'' if doc_index % 2 else '#f8f9fa'};">
+                                    <td style="padding:7px 8px; font-family:monospace; font-weight:bold;">
+                                        <t t-esc="doc.name"/>
+                                    </td>
+                                    <td style="padding:7px 8px;">
+                                        <t t-esc="doc.data_intervento.strftime('%d/%m/%Y') if doc.data_intervento else '—'"/>
+                                    </td>
+                                    <td style="padding:7px 8px; font-weight:bold;">
+                                        <t t-esc="doc.impianto_id.name or '—'"/>
+                                    </td>
+                                    <td style="padding:7px 8px;">
+                                        <t t-esc="dict(doc._fields['tipo_intervento'].selection).get(doc.tipo_intervento, '—')"/>
+                                    </td>
+                                    <td style="padding:7px 8px;"><t t-esc="doc.tecnico_id.name or '—'"/></td>
+                                    <td style="padding:7px 8px; text-align:center; font-weight:bold; color:#1a7abf;">
+                                        <t t-esc="'%.1f' % doc.ore_intervento"/>
+                                    </td>
+                                    <td style="padding:7px 8px; text-align:center;">
+                                        <t t-esc="len(doc.riga_materiale_ids)"/>
+                                    </td>
+                                    <td style="padding:7px 8px;">
+                                        <t t-esc="dict(doc._fields['state'].selection).get(doc.state, '—')"/>
+                                    </td>
+                                </tr>
+                                <!-- Riga lavori se presente -->
+                                <t t-if="doc.descrizione_lavori">
+                                    <tr style="background:#f0f7ff;">
+                                        <td colspan="8" style="padding:5px 8px 8px 20px; font-size:10px; color:#555; font-style:italic; border-bottom:1px solid #eee;">
+                                            <t t-esc="doc.descrizione_lavori[:200]"/>
+                                            <t t-if="len(doc.descrizione_lavori or '') > 200">…</t>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                        <tfoot>
+                            <tr style="background:#1a7abf; color:white; font-weight:bold;">
+                                <td colspan="5" style="padding:8px 10px;">TOTALE</td>
+                                <td style="padding:8px; text-align:center; font-size:14px;">
+                                    <t t-esc="'%.1f' % sum(d.ore_intervento for d in docs)"/> h
+                                </td>
+                                <td style="padding:8px; text-align:center;">
+                                    <t t-esc="sum(len(d.riga_materiale_ids) for d in docs)"/>
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <!-- FOOTER -->
+                    <div style="margin-top:30px; border-top:1px solid #ddd; padding-top:10px; font-size:10px; color:#aaa; display:flex; justify-content:space-between;">
+                        <span>A176LAB S.r.l.</span>
+                        <span>Generato il <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/></span>
+                    </div>
+
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
