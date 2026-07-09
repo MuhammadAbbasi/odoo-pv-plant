@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────
+# Odoo 18.0 — A176LAB S.r.l.
+#
+# Start order:  db  →  (healthy)  →  odoo
+# Auto-restart: both services restart automatically on Docker/OS
+#               restart (restart: unless-stopped).
+#
+# Usage:
+#   docker compose up -d            # start in background
+#   docker compose down             # stop and remove containers
+#   docker compose logs -f odoo     # tail Odoo logs
+# ─────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── 1. DATABASE (starts first) ──────────────────────────────────
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:15}
+    container_name: ${CONTAINER_NAME_DB:-odoo-db}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+    networks:
+      - odoo-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ── 2. ODOO (waits for db to be healthy before starting) ────────
+  odoo:
+    image: ${ODOO_IMAGE:-odoo:18.0}
+    container_name: ${CONTAINER_NAME_ODOO:-odoo-test-instance}
+    depends_on:
+      db:
+        condition: service_healthy   # waits until postgres accepts connections
+    ports:
+      - "${ODOO_PORT:-8069}:8069"
+    volumes:
+      - ${ODOO_ADDONS_PATH:-./}:/mnt/extra-addons
+      - odoo-data:/var/lib/odoo
+    networks:
+      - odoo-net
+    restart: unless-stopped
+
+# ── NAMED VOLUMES ───────────────────────────────────────────────
+volumes:
+  odoo-db-data:
+  odoo-data:
+
+# ── NETWORK ─────────────────────────────────────────────────────
+networks:
+  odoo-net:
+    driver: bridge
